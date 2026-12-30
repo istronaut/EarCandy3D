@@ -403,32 +403,6 @@ function ShopPage() {
                         className="shop-content"
                         aria-label="Product Listing"
                     >
-                        {activePills.length > 0 && (
-                            <div className="active-filters-bar">
-                                <span className="active-filters-label">
-                                    Active:
-                                </span>
-                                <div className="active-filter-pills">
-                                    {activePills.map((pill) => (
-                                        <button
-                                            key={pill.id}
-                                            type="button"
-                                            className="active-filter-pill"
-                                            onClick={pill.onRemove}
-                                        >
-                                            <span>{pill.label}</span>
-                                            <i
-                                                className="material-icons"
-                                                aria-hidden="true"
-                                            >
-                                                close
-                                            </i>
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
-
                         {filteredProducts.length > 0 ? (
                             <div className="products-grid">
                                 {filteredProducts.map((product) => (

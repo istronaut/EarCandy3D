@@ -190,21 +190,6 @@
     transition: background-color 0.25s ease;
 }
 
-.studio-material-badge {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    padding: 0.26rem 0.65rem;
-    border-radius: 999px;
-    background-color: rgba(254, 248, 241, 0.94);
-    border: 1.5px solid var(--ink);
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    color: var(--ink);
-}
-
 /* Engraved Yoke Tag Preview */
 .studio-yoke-tag {
     width: 100%;
@@ -977,5 +962,78 @@
     .studio-pedestal-card,
     .patch-console-card {
         padding: 1.05rem;
+    }
+}
+
+/* ── FLIP & Workbench Entrance Animations ────────────────── */
+@keyframes customizer-frame-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes customizer-bloom-up {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes customizer-console-in {
+    from {
+        opacity: 0;
+        transform: translateX(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.customizer-page--direct .studio-image-frame {
+    animation: customizer-frame-pop 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.studio-yoke-tag {
+    animation: customizer-bloom-up 0.46s cubic-bezier(0.22, 1, 0.36, 1) 80ms
+        both;
+}
+
+.studio-cable-strip {
+    animation: customizer-bloom-up 0.46s cubic-bezier(0.22, 1, 0.36, 1) 140ms
+        both;
+}
+
+.turntable-deck {
+    animation: customizer-bloom-up 0.48s cubic-bezier(0.22, 1, 0.36, 1) 190ms
+        both;
+}
+
+.patch-console-card {
+    animation: customizer-console-in 0.52s cubic-bezier(0.22, 1, 0.36, 1) 220ms
+        both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .customizer-page--direct .studio-image-frame,
+    .studio-yoke-tag,
+    .studio-cable-strip,
+    .turntable-deck,
+    .patch-console-card {
+        animation: none;
+    }
+
+    .studio-preview-card,
+    .studio-image-frame {
+        transition: none;
     }
 }

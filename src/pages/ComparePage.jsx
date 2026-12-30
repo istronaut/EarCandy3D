@@ -11,7 +11,10 @@ const DEFAULT_SELECTED_IDS = [
     "studio-monitor-pro",
 ];
 
-const CHANNEL_LABELS = ["CH 01", "CH 02", "CH 03"];
+const MIN_SELECTED = 2;
+const MAX_SELECTED = 4;
+
+const CHANNEL_LABELS = ["CH 01", "CH 02", "CH 03", "CH 04"];
 
 const HARDWARE_SPEC_ROWS = [
     {
@@ -64,15 +67,37 @@ function ComparePage() {
     const { items: cartItems, addToCart } = useCart();
     const [selectedIds, setSelectedIds] = useState(DEFAULT_SELECTED_IDS);
     const [highlightDiffs, setHighlightDiffs] = useState(true);
-    const [recentlyAddedSlot, setRecentlyAddedSlot] = useState(null);
+    const [recentlyAddedId, setRecentlyAddedId] = useState(null);
+    const [pickerNotice, setPickerNotice] = useState(null);
     const addedTimerRef = useRef(null);
+    const noticeTimerRef = useRef(null);
 
     useEffect(() => {
         return () => {
             if (addedTimerRef.current) {
                 clearTimeout(addedTimerRef.current);
             }
+            if (noticeTimerRef.current) {
+                clearTimeout(noticeTimerRef.current);
+            }
         };
+    }, []);
+
+    const showPickerNotice = useCallback((message) => {
+        setPickerNotice(message);
+        if (noticeTimerRef.current) {
+            clearTimeout(noticeTimerRef.current);
+        }
+        noticeTimerRef.current = setTimeout(() => {
+            setPickerNotice(null);
+        }, 2200);
+    }, []);
+
+    const clearPickerNotice = useCallback(() => {
+        setPickerNotice(null);
+        if (noticeTimerRef.current) {
+            clearTimeout(noticeTimerRef.current);
+        }
     }, []);
 
     const productById = useMemo(() => {
@@ -80,6 +105,8 @@ function ComparePage() {
         PRODUCTS.forEach((p) => map.set(p.id, p));
         return map;
     }, []);
+
+    const selectedIdSet = useMemo(() => new Set(selectedIds), [selectedIds]);
 
     const selectedProducts = useMemo(
         () =>
@@ -91,6 +118,8 @@ function ComparePage() {
         [selectedIds, productById]
     );
 
+    const canRemove = selectedProducts.length > MIN_SELECTED;
+
     const cartQtyById = useMemo(() => {
         const map = new Map();
         cartItems.forEach((item) => map.set(item.id, item.quantity));
@@ -99,18 +128,68 @@ function ComparePage() {
 
     const isDefaultSelection = useMemo(
         () =>
+            selectedIds.length === DEFAULT_SELECTED_IDS.length &&
             selectedIds.every((id, idx) => id === DEFAULT_SELECTED_IDS[idx]),
         [selectedIds]
     );
 
-    const handleSelectChange = useCallback((slotIndex, nextId) => {
-        playKnobTick();
-        setSelectedIds((prev) => {
-            const next = [...prev];
-            next[slotIndex] = nextId;
-            return next;
-        });
-    }, []);
+    const handleToggleProduct = useCallback(
+        (product) => {
+            playKnobTick();
+            setSelectedIds((prev) => {
+                if (prev.includes(product.id)) {
+                    if (prev.length <= MIN_SELECTED) {
+                        showPickerNotice("Minimum 2 units required");
+                        return prev;
+                    }
+                    clearPickerNotice();
+                    return prev.filter((id) => id !== product.id);
+                }
+
+                if (prev.length >= MAX_SELECTED) {
+                    const next = [...prev];
+                    next[MAX_SELECTED - 1] = product.id;
+                    showPickerNotice(
+                        `Replaced ${CHANNEL_LABELS[MAX_SELECTED - 1]} with ${product.name}`
+                    );
+                    return next;
+                }
+
+                clearPickerNotice();
+                return [...prev, product.id];
+            });
+        },
+        [showPickerNotice, clearPickerNotice]
+    );
+
+    const handleRemoveSlot = useCallback(
+        (slotIndex) => {
+            playKnobTick();
+            clearPickerNotice();
+            setSelectedIds((prev) => {
+                if (prev.length <= MIN_SELECTED) return prev;
+                return prev.filter((_, idx) => idx !== slotIndex);
+            });
+        },
+        [clearPickerNotice]
+    );
+
+    const handleSelectChange = useCallback(
+        (slotIndex, nextId) => {
+            playKnobTick();
+            clearPickerNotice();
+            setSelectedIds((prev) => {
+                const next = [...prev];
+                const existingIndex = prev.indexOf(nextId);
+                if (existingIndex !== -1 && existingIndex !== slotIndex) {
+                    next[existingIndex] = prev[slotIndex];
+                }
+                next[slotIndex] = nextId;
+                return next;
+            });
+        },
+        [clearPickerNotice]
+    );
 
     const handleToggleDiffs = useCallback(() => {
         playKnobTick();
@@ -119,19 +198,20 @@ function ComparePage() {
 
     const handleResetDefaults = useCallback(() => {
         playKnobTick();
+        clearPickerNotice();
         setSelectedIds(DEFAULT_SELECTED_IDS);
-    }, []);
+    }, [clearPickerNotice]);
 
     const handleAddToCart = useCallback(
         (product, slotIndex) => {
             addToCart(product);
             playPentatonicNote(slotIndex);
-            setRecentlyAddedSlot(slotIndex);
+            setRecentlyAddedId(product.id);
             if (addedTimerRef.current) {
                 clearTimeout(addedTimerRef.current);
             }
             addedTimerRef.current = setTimeout(() => {
-                setRecentlyAddedSlot(null);
+                setRecentlyAddedId(null);
             }, 1300);
         },
         [addToCart]
@@ -267,7 +347,7 @@ function ComparePage() {
                             <h1 className="compare-title">COMPARE HARDWARE</h1>
                         </div>
                         <p className="compare-subtitle">
-                            Swap any hardware unit across three channels to
+                            Pick 2 to 4 hardware units below or swap inline to
                             inspect acoustic architecture, drivers, and specs
                             side by side.
                         </p>
@@ -313,13 +393,83 @@ function ComparePage() {
                     </div>
                 </header>
 
-                {/* ── 3-Column Comparison Desk ── */}
+                {/* ── Product Picker Strip ── */}
+                <section
+                    className="compare-picker-strip"
+                    aria-label="Select hardware to compare"
+                >
+                    <div className="compare-picker-header">
+                        <span className="compare-picker-kicker">
+                            SELECT HARDWARE ({MIN_SELECTED}–{MAX_SELECTED})
+                        </span>
+                        <span
+                            className={`compare-picker-status ${
+                                pickerNotice ? "is-notice" : ""
+                            }`}
+                            aria-live="polite"
+                        >
+                            {pickerNotice ||
+                                (selectedIds.length >= MAX_SELECTED
+                                    ? `${selectedIds.length} / ${MAX_SELECTED} SELECTED · CLICK ANY TO REPLACE ${CHANNEL_LABELS[MAX_SELECTED - 1]}`
+                                    : `${selectedIds.length} / ${MAX_SELECTED} SELECTED`)}
+                        </span>
+                    </div>
+
+                    <div
+                        className="compare-picker-grid"
+                        role="group"
+                        aria-label="Available hardware units"
+                    >
+                        {PRODUCTS.map((product) => {
+                            const isSelected = selectedIdSet.has(product.id);
+                            return (
+                                <button
+                                    key={product.id}
+                                    type="button"
+                                    className={`compare-picker-tile ${
+                                        isSelected ? "is-selected" : ""
+                                    }`}
+                                    aria-pressed={isSelected}
+                                    onClick={() => handleToggleProduct(product)}
+                                >
+                                    <span className="compare-picker-thumb">
+                                        <img
+                                            src={product.image}
+                                            alt=""
+                                            loading="lazy"
+                                        />
+                                    </span>
+                                    <span className="compare-picker-name">
+                                        {product.name}
+                                    </span>
+                                    <span
+                                        className="compare-picker-check"
+                                        aria-hidden="true"
+                                    >
+                                        {isSelected && (
+                                            <i className="material-icons">
+                                                check
+                                            </i>
+                                        )}
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                </section>
+
+                {/* ── Dynamic Comparison Desk (2–4 Columns) ── */}
                 <section
                     className="compare-desk-shell"
                     aria-label="Hardware comparison matrix"
                 >
                     <div className="compare-scroll-frame">
-                        <div className="compare-matrix">
+                        <div
+                            className="compare-matrix"
+                            style={{
+                                "--compare-cols": selectedProducts.length,
+                            }}
+                        >
                             {/* Top Row: Legend + 3 Product Cards */}
                             <div className="compare-corner-cell">
                                 <div className="compare-corner-top">
@@ -371,20 +521,41 @@ function ComparePage() {
                                 const qtyInCart =
                                     cartQtyById.get(product.id) || 0;
                                 const isJustAdded =
-                                    recentlyAddedSlot === slotIndex;
+                                    recentlyAddedId === product.id;
+                                const isLastCol =
+                                    slotIndex === selectedProducts.length - 1;
 
                                 return (
                                     <div
                                         key={`slot-${slotIndex}`}
-                                        className="compare-product-col-head"
+                                        className={`compare-product-col-head ${
+                                            isLastCol ? "is-last-col" : ""
+                                        }`}
                                     >
                                         <div className="compare-channel-bar">
-                                            <span className="compare-channel-badge">
-                                                {CHANNEL_LABELS[slotIndex]}
-                                            </span>
-                                            <span className="compare-finish-tag">
-                                                {product.finish}
-                                            </span>
+                                            <div className="compare-channel-info">
+                                                <span className="compare-channel-badge">
+                                                    {CHANNEL_LABELS[slotIndex]}
+                                                </span>
+                                                <span className="compare-finish-tag">
+                                                    {product.finish}
+                                                </span>
+                                            </div>
+                                            {canRemove && (
+                                                <button
+                                                    type="button"
+                                                    className="compare-remove-btn"
+                                                    aria-label={`Remove ${product.name} from comparison`}
+                                                    title="Remove from comparison"
+                                                    onClick={() =>
+                                                        handleRemoveSlot(
+                                                            slotIndex
+                                                        )
+                                                    }
+                                                >
+                                                    ×
+                                                </button>
+                                            )}
                                         </div>
 
                                         <div className="compare-select-wrap">

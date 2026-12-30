@@ -1,5 +1,12 @@
-import { useState, useRef, useMemo, useCallback, useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import {
+    useState,
+    useRef,
+    useMemo,
+    useCallback,
+    useEffect,
+    useLayoutEffect,
+} from "react";
+import { Link, useParams, useLocation } from "react-router-dom";
 import { PRODUCTS } from "../data/products";
 import { useCart } from "../context/CartContext";
 import { playAuxPlugIn, playKnobTick } from "../utils/audioSynth";
@@ -171,7 +178,9 @@ const MAX_ENGRAVING_LEN = 14;
 
 export default function SoundLabCustomizerPage() {
     const { id } = useParams();
+    const location = useLocation();
     const { addToCart } = useCart();
+    const fromRect = location.state?.fromRect || null;
 
     const unit = useMemo(() => {
         const matched =
@@ -192,8 +201,76 @@ export default function SoundLabCustomizerPage() {
     const [addedFeedback, setAddedFeedback] = useState(false);
 
     const dialRef = useRef(null);
+    const imageFrameRef = useRef(null);
     const lastTickBucketRef = useRef(0);
     const feedbackTimerRef = useRef(null);
+
+    useLayoutEffect(() => {
+        const el = imageFrameRef.current;
+        if (!el || !fromRect) return;
+
+        const prefersReducedMotion =
+            typeof window !== "undefined" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (prefersReducedMotion) return;
+
+        const toRect = el.getBoundingClientRect();
+        if (
+            !toRect.width ||
+            !toRect.height ||
+            !fromRect.width ||
+            !fromRect.height
+        ) {
+            return;
+        }
+
+        const dx =
+            fromRect.left +
+            fromRect.width / 2 -
+            (toRect.left + toRect.width / 2);
+        const dy =
+            fromRect.top +
+            fromRect.height / 2 -
+            (toRect.top + toRect.height / 2);
+        const sx = fromRect.width / toRect.width;
+        const sy = fromRect.height / toRect.height;
+
+        el.style.transition = "none";
+        el.style.transformOrigin = "center center";
+        el.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+        el.style.zIndex = "30";
+
+        // Force reflow so the inverted transform commits before transitioning
+        el.getBoundingClientRect();
+
+        el.style.transition =
+            "transform 0.58s cubic-bezier(0.22, 1, 0.36, 1)";
+        el.style.transform = "none";
+
+        const cleanup = () => {
+            el.style.transition = "";
+            el.style.transform = "";
+            el.style.transformOrigin = "";
+            el.style.zIndex = "";
+        };
+
+        const handleTransitionEnd = (e) => {
+            if (e.propertyName === "transform") {
+                cleanup();
+            }
+        };
+
+        el.addEventListener("transitionend", handleTransitionEnd, {
+            once: true,
+        });
+        const fallbackTimer = window.setTimeout(cleanup, 650);
+
+        return () => {
+            window.clearTimeout(fallbackTimer);
+            el.removeEventListener("transitionend", handleTransitionEnd);
+            cleanup();
+        };
+    }, [fromRect]);
 
     useEffect(() => {
         return () => {
@@ -365,7 +442,9 @@ export default function SoundLabCustomizerPage() {
     };
 
     return (
-        <main className="customizer-page">
+        <main
+            className={`customizer-page${fromRect ? "" : " customizer-page--direct"}`}
+        >
             <div className="customizer-container">
                 {/* ── Top Navigation Bar ── */}
                 <div className="customizer-topbar">
@@ -400,7 +479,10 @@ export default function SoundLabCustomizerPage() {
                                     className="studio-preview-card"
                                     style={{ transform: previewTransform }}
                                 >
-                                    <div className="studio-image-frame">
+                                    <div
+                                        ref={imageFrameRef}
+                                        className="studio-image-frame"
+                                    >
                                         <img
                                             src={unit.product.image}
                                             alt={`${unit.customName} in ${selectedFinish.label}`}
@@ -409,9 +491,6 @@ export default function SoundLabCustomizerPage() {
                                             className="studio-tint-layer"
                                             aria-hidden="true"
                                         />
-                                        <span className="studio-material-badge">
-                                            {selectedMaterial.label}
-                                        </span>
                                     </div>
                                 </div>
 

@@ -215,6 +215,145 @@
     color: var(--mint-deep);
 }
 
+/* ── Product Picker Strip ─────────────────────────────────── */
+.compare-picker-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.compare-picker-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.compare-picker-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+}
+
+.compare-picker-status {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    transition: color 0.16s ease;
+}
+
+.compare-picker-status.is-notice {
+    color: var(--coral-deep);
+}
+
+.compare-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.compare-picker-tile {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.48rem 0.65rem 0.48rem 0.48rem;
+    border-radius: 12px;
+    background-color: var(--surface-low);
+    border: 1.5px solid var(--outline-soft);
+    color: var(--ink-muted);
+    cursor: pointer;
+    text-align: left;
+    min-width: 0;
+    transition: background-color 0.14s ease, border-color 0.14s ease,
+        color 0.14s ease, transform 0.09s ease, box-shadow 0.09s ease;
+}
+
+.compare-picker-tile:hover {
+    background-color: var(--surface-card);
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+.compare-picker-tile:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+.compare-picker-tile:focus-visible {
+    outline: 3px solid var(--coral);
+    outline-offset: 2px;
+}
+
+.compare-picker-tile.is-selected {
+    background-color: var(--surface-card);
+    border-color: var(--ink);
+    color: var(--ink);
+    box-shadow: var(--shadow-hard-sm);
+}
+
+.compare-picker-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: var(--surface-deck);
+    border: 1px solid var(--outline-soft);
+}
+
+.compare-picker-tile.is-selected .compare-picker-thumb {
+    border-color: var(--ink);
+}
+
+.compare-picker-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.compare-picker-name {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.compare-picker-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    border: 1.5px solid var(--outline);
+    background-color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.compare-picker-tile.is-selected .compare-picker-check {
+    background-color: var(--mint-deep);
+    border-color: var(--ink);
+    color: #ffffff;
+}
+
+.compare-picker-check i {
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
 /* ── Comparison Desk Shell ────────────────────────────────── */
 .compare-desk-shell {
     border-radius: 22px;
@@ -231,8 +370,8 @@
 
 .compare-matrix {
     display: grid;
-    grid-template-columns: minmax(185px, 225px) repeat(3, minmax(245px, 1fr));
-    min-width: 920px;
+    grid-template-columns: 200px repeat(var(--compare-cols, 3), minmax(220px, 1fr));
+    min-width: calc(200px + var(--compare-cols, 3) * 220px);
 }
 
 /* ── Corner Legend Cell ───────────────────────────────────── */
@@ -347,7 +486,7 @@
     background-color: var(--surface-card);
 }
 
-.compare-product-col-head:last-of-type {
+.compare-product-col-head.is-last-col {
     border-right: none;
 }
 
@@ -356,6 +495,48 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
+}
+
+.compare-channel-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.compare-remove-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    border: 1.5px solid var(--outline);
+    background-color: var(--surface-low);
+    color: var(--ink-muted);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease,
+        color 0.14s ease, transform 0.09s ease;
+}
+
+.compare-remove-btn:hover {
+    background-color: var(--coral-deep);
+    border-color: var(--ink);
+    color: #ffffff;
+}
+
+.compare-remove-btn:active {
+    transform: translateY(1px);
+}
+
+.compare-remove-btn:focus-visible {
+    outline: 2px solid var(--coral);
+    outline-offset: 2px;
 }
 
 .compare-channel-badge {
@@ -758,9 +939,13 @@
         padding: 2rem 1.5rem 4rem;
     }
 
+    .compare-picker-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .compare-matrix {
-        grid-template-columns: minmax(155px, 185px) repeat(3, minmax(220px, 1fr));
-        min-width: 820px;
+        grid-template-columns: 170px repeat(var(--compare-cols, 3), minmax(210px, 1fr));
+        min-width: calc(170px + var(--compare-cols, 3) * 210px);
     }
 }
 
@@ -781,14 +966,28 @@
         justify-content: space-between;
     }
 
+    .compare-picker-tile {
+        padding: 0.4rem 0.5rem 0.4rem 0.4rem;
+        gap: 0.5rem;
+    }
+
+    .compare-picker-thumb {
+        width: 34px;
+        height: 34px;
+    }
+
+    .compare-picker-name {
+        font-size: 0.78rem;
+    }
+
     .compare-desk-shell {
         border-radius: 16px;
     }
 
     /* Sticky spec label column during horizontal scroll on mobile/tablet */
     .compare-matrix {
-        grid-template-columns: 148px repeat(3, minmax(215px, 52vw));
-        min-width: 793px;
+        grid-template-columns: 148px repeat(var(--compare-cols, 3), minmax(210px, 52vw));
+        min-width: calc(148px + var(--compare-cols, 3) * 210px);
     }
 
     .compare-corner-cell,

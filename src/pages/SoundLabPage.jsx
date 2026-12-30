@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { PRODUCTS } from "../data/products";
 import { playKnobTick } from "../utils/audioSynth";
@@ -47,6 +47,7 @@ const LAB_UNITS = LAB_UNITS_CONFIG.map((cfg) => {
 export default function SoundLabPage() {
     const navigate = useNavigate();
     const [activeIndex, setActiveIndex] = useState(0);
+    const frameRefs = useRef({});
     const total = LAB_UNITS.length;
 
     const handlePrev = useCallback(() => {
@@ -71,6 +72,21 @@ export default function SoundLabPage() {
     const handleOpenCustomizer = useCallback(
         (unitId) => {
             playKnobTick();
+            const frameEl = frameRefs.current[unitId];
+            if (frameEl) {
+                const rect = frameEl.getBoundingClientRect();
+                navigate(`/sound-lab/customize/${unitId}`, {
+                    state: {
+                        fromRect: {
+                            left: rect.left,
+                            top: rect.top,
+                            width: rect.width,
+                            height: rect.height,
+                        },
+                    },
+                });
+                return;
+            }
             navigate(`/sound-lab/customize/${unitId}`);
         },
         [navigate]
@@ -168,22 +184,24 @@ export default function SoundLabPage() {
                                 >
                                     <div className="soundlab-pedestal-body">
                                         <div className="soundlab-pedestal-media">
-                                            <div className="soundlab-pedestal-frame">
+                                            <div
+                                                className="soundlab-pedestal-frame"
+                                                ref={(el) => {
+                                                    if (el) {
+                                                        frameRefs.current[
+                                                            unit.id
+                                                        ] = el;
+                                                    } else {
+                                                        delete frameRefs.current[
+                                                            unit.id
+                                                        ];
+                                                    }
+                                                }}
+                                            >
                                                 <img
                                                     src={unit.product.image}
                                                     alt={unit.customName}
                                                 />
-                                            </div>
-                                            <div
-                                                className="soundlab-pedestal-base"
-                                                aria-hidden="true"
-                                            >
-                                                <span className="soundlab-base-tick" />
-                                                <span className="soundlab-base-label">
-                                                    BASE FINISH:{" "}
-                                                    {unit.product.finish.toUpperCase()}
-                                                </span>
-                                                <span className="soundlab-base-tick" />
                                             </div>
                                         </div>
 

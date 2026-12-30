@@ -145,19 +145,35 @@
 
 .sleeve-media--triple {
     height: 288px;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
 }
 
 .sleeve-media--double {
     height: 224px;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+}
+
+.sleeve-media--triple > img,
+.sleeve-media--double > img,
+.sleeve-media--triple .sleeve-img-stack,
+.sleeve-media--double .sleeve-img-stack,
+.sleeve-img-stack > img {
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
 }
 
 .sleeve-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center center;
     display: block;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
 }
 
 .sleeve-img--hero,
@@ -167,9 +183,11 @@
 
 .sleeve-img-stack {
     display: grid;
-    grid-template-rows: 1fr 1fr;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
     height: 100%;
     min-height: 0;
+    min-width: 0;
+    overflow: hidden;
 }
 
 .sleeve-img--stack-top {

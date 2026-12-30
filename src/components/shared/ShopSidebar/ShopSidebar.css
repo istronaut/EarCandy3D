@@ -215,9 +215,14 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .budget-knob-unit {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     border-radius: 12px;
     background-color: var(--surface-card);
     border: 1.5px solid var(--outline-soft);
@@ -226,6 +231,7 @@
     flex-direction: column;
     align-items: center;
     gap: 0.45rem;
+    font-variant-numeric: tabular-nums;
 }
 
 .budget-knob-label {
@@ -240,6 +246,7 @@
     position: relative;
     width: 72px;
     height: 72px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -309,10 +316,14 @@
     display: flex;
     align-items: center;
     width: 100%;
+    max-width: 96px;
+    height: 28px;
+    box-sizing: border-box;
     border-radius: 6px;
     background-color: var(--surface-low);
     border: 1.5px solid var(--ink);
-    padding: 0.2rem 0.45rem;
+    padding: 0 0.45rem;
+    font-variant-numeric: tabular-nums;
 }
 
 .budget-dollar {
@@ -321,10 +332,12 @@
     font-weight: 700;
     color: var(--ink-muted);
     margin-right: 2px;
+    flex-shrink: 0;
 }
 
 .budget-knob-input-wrap input {
     width: 100%;
+    min-width: 0;
     border: none;
     background: transparent;
     font-family: var(--font-mono);
@@ -333,6 +346,13 @@
     color: var(--ink);
     font-variant-numeric: tabular-nums;
     outline: none;
+    -moz-appearance: textfield;
+}
+
+.budget-knob-input-wrap input::-webkit-outer-spin-button,
+.budget-knob-input-wrap input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 /* ── Recessed Rotary Rating Dial ──────────────────────────── */

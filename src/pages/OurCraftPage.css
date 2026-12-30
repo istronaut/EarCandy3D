@@ -335,35 +335,77 @@
     color: var(--ink-muted);
 }
 
-/* ── 2. How Parts Are Built ───────────────────────────────── */
-.craft-card-grid {
+/* ── 2. How Parts Are Built (Interlocking Chevron Flow) ───── */
+.craft-flow-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.craft-flow-step {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    padding: 1.5rem 2.75rem 1.5rem 2.85rem;
+}
+
+.craft-flow-step--1 {
+    z-index: 3;
+    padding-left: 1.5rem;
+    background-color: #ffdad2;
+    clip-path: polygon(
+        0 0,
+        calc(100% - 28px) 0,
+        100% 50%,
+        calc(100% - 28px) 100%,
+        0 100%
+    );
+}
+
+.craft-flow-step--2 {
+    z-index: 2;
+    margin-left: -14px;
+    background-color: #d9f7ea;
+    clip-path: polygon(
+        0 0,
+        calc(100% - 28px) 0,
+        100% 50%,
+        calc(100% - 28px) 100%,
+        0 100%,
+        28px 50%
+    );
+}
+
+.craft-flow-step--3 {
+    z-index: 1;
+    margin-left: -14px;
+    background-color: #ffe8c4;
+    clip-path: polygon(
+        0 0,
+        calc(100% - 28px) 0,
+        100% 50%,
+        calc(100% - 28px) 100%,
+        0 100%,
+        28px 50%
+    );
 }
 
 .craft-part-card {
-    border-radius: 22px;
+    width: 100%;
+    border-radius: 20px;
     background-color: var(--surface-card);
     border: 2px solid var(--ink);
     box-shadow: var(--shadow-hard-md);
-    padding: 1.5rem;
+    padding: 1.35rem;
     display: flex;
     flex-direction: column;
-    gap: 1.05rem;
+    gap: 1rem;
     transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
 .craft-part-card:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-hard-lg);
-}
-
-.craft-part-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
 }
 
 .craft-mono-chip {
@@ -378,26 +420,6 @@
     font-weight: 700;
     letter-spacing: 0.05em;
     color: var(--ink);
-}
-
-.craft-accent-dot {
-    width: 14px;
-    height: 14px;
-    border-radius: 999px;
-    border: 2px solid var(--ink);
-    flex-shrink: 0;
-}
-
-.craft-accent-dot--coral {
-    background-color: var(--coral);
-}
-
-.craft-accent-dot--mint {
-    background-color: var(--mint);
-}
-
-.craft-accent-dot--gold {
-    background-color: var(--gold);
 }
 
 .craft-part-visual {
@@ -428,42 +450,15 @@
     flex: 1;
 }
 
-.craft-spec-pills {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    padding-top: 0.5rem;
-    border-top: 1.5px dashed var(--outline-soft);
-}
-
-.craft-spec-pills li {
+.craft-part-caption {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    padding: 0.25rem 0.6rem;
-    border-radius: 8px;
-    background-color: var(--surface-low);
-    border: 1.5px solid var(--outline-soft);
-    color: var(--ink);
-}
-
-.craft-part-card--coral .craft-spec-pills li {
-    background-color: var(--surface-coral-soft);
-    border-color: var(--coral-deep);
-    color: var(--coral-ink);
-}
-
-.craft-part-card--mint .craft-spec-pills li {
-    background-color: var(--mint-soft);
-    border-color: var(--mint-deep);
-    color: var(--mint-ink);
-}
-
-.craft-part-card--gold .craft-spec-pills li {
-    background-color: var(--gold-soft);
-    border-color: var(--gold-deep);
-    color: var(--gold-ink);
+    letter-spacing: 0.04em;
+    line-height: 1.45;
+    color: var(--ink-muted);
+    padding-top: 0.75rem;
+    border-top: 1.5px dashed var(--outline-soft);
 }
 
 /* ── 3. Where They Are Built ──────────────────────────────── */
@@ -675,22 +670,6 @@
     max-width: 38rem;
 }
 
-.craft-cta-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    align-self: flex-start;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    background-color: var(--surface-card);
-    border: 1.5px solid var(--ink);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    color: var(--ink);
-}
-
 .craft-cta-copy h2 {
     font-family: var(--font-heading);
     font-size: clamp(2rem, 3.8vw, 2.85rem);
@@ -766,10 +745,45 @@
         max-width: 560px;
     }
 
-    .craft-card-grid,
     .craft-origin-grid,
     .craft-lab-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 960px) {
+    .craft-flow-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .craft-flow-step {
+        margin-left: 0;
+        padding: 2.5rem 1.35rem 2.6rem;
+    }
+
+    .craft-flow-step--1 {
+        padding-top: 1.35rem;
+        padding-left: 1.35rem;
+        clip-path: polygon(
+            0 0,
+            100% 0,
+            100% calc(100% - 24px),
+            50% 100%,
+            0 calc(100% - 24px)
+        );
+    }
+
+    .craft-flow-step--2,
+    .craft-flow-step--3 {
+        margin-top: -12px;
+        clip-path: polygon(
+            0 0,
+            50% 24px,
+            100% 0,
+            100% calc(100% - 24px),
+            50% 100%,
+            0 calc(100% - 24px)
+        );
     }
 }
 
@@ -779,7 +793,6 @@
         gap: 3.5rem;
     }
 
-    .craft-card-grid,
     .craft-origin-grid,
     .craft-lab-grid {
         grid-template-columns: 1fr;

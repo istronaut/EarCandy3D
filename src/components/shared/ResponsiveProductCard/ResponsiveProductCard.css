@@ -1,31 +1,75 @@
-.whimsy-product-card {
+/* ── Fixed-Height 3D Flip Card Shell ──────────────────────── */
+.flip-card-wrap {
     position: relative;
+    width: 100%;
+    height: 460px;
+    perspective: 1200px;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    transform-style: preserve-3d;
+    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card-wrap.is-specs .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.whimsy-product-card {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 460px;
+    box-sizing: border-box;
     border-radius: 18px;
     background-color: var(--surface-card);
     border: 2px solid var(--ink);
-    padding: 1.25rem;
+    padding: 1.1rem;
     box-shadow: var(--shadow-warm-md);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 1rem;
-    height: 100%;
+    gap: 0.75rem;
     overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.whimsy-product-card:hover {
+.flip-face-front {
+    transform: rotateY(0deg);
+    z-index: 2;
+}
+
+.flip-face-back {
+    transform: rotateY(180deg);
+    z-index: 1;
+    border-color: var(--mint-deep);
+}
+
+.flip-card-wrap.is-specs .flip-face-front {
+    pointer-events: none;
+}
+
+.flip-card-wrap:not(.is-specs) .flip-face-back {
+    pointer-events: none;
+}
+
+.flip-card-wrap:hover .flip-face-front {
     border-color: var(--coral-deep);
     box-shadow: 0 8px 0 #e7e2db;
 }
 
-.whimsy-product-card.is-specs {
+.flip-card-wrap:hover .flip-face-back {
     border-color: var(--mint-deep);
-    background-color: var(--surface-card);
+    box-shadow: 0 8px 0 #e7e2db;
 }
 
 /* ── Kick-Drum Spring Bounce Animation ────────────────────── */
-.whimsy-product-card.is-bouncing {
+.flip-card-wrap.is-bouncing {
     animation: kickCardBounce 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -93,8 +137,8 @@
 /* ── Flush-Mounted Stompbox Kick-Drum Pedal Switch ────────── */
 .stomp-pedal-btn {
     position: absolute;
-    top: 1rem;
-    right: 1rem;
+    top: 0.9rem;
+    right: 0.9rem;
     z-index: 12;
     display: inline-flex;
     align-items: center;
@@ -158,14 +202,17 @@
 
 /* ── Front Content ────────────────────────────────────────── */
 .whimsy-card-front {
+    flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.875rem;
+    gap: 0.75rem;
 }
 
 .whimsy-image-box {
     width: 100%;
-    aspect-ratio: 1 / 1;
+    flex: 1;
+    min-height: 0;
     border-radius: 12px;
     overflow: hidden;
     background-color: var(--surface-low);
@@ -180,29 +227,33 @@
     transition: transform 0.3s ease;
 }
 
-.whimsy-product-card:hover .whimsy-image-box img {
+.flip-card-wrap:hover .whimsy-image-box img {
     transform: scale(1.03);
 }
 
 .whimsy-copy {
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
+    gap: 0.25rem;
 }
 
 .whimsy-product-name {
     font-family: var(--font-heading);
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     font-weight: 400;
     letter-spacing: 0.03em;
     color: var(--ink);
     line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .whimsy-product-desc {
     font-family: var(--font-body);
-    font-size: 0.875rem;
-    line-height: 1.45;
+    font-size: 0.85rem;
+    line-height: 1.4;
     color: var(--ink-muted);
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -212,30 +263,21 @@
 
 /* ── Technical Datasheet Specs View ───────────────────────── */
 .whimsy-card-specs {
+    flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    animation: specsFadeIn 0.24s ease;
-}
-
-@keyframes specsFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(4px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    gap: 0.5rem;
 }
 
 .whimsy-specs-header {
-    padding-right: 5.5rem;
-    padding-bottom: 0.55rem;
+    flex-shrink: 0;
+    padding-right: 5.25rem;
+    padding-bottom: 0.5rem;
     border-bottom: 1.5px solid var(--outline-soft);
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: 0.15rem;
 }
 
 .whimsy-specs-eyebrow {
@@ -245,11 +287,17 @@
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--mint-deep);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .whimsy-spec-sheet {
+    flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
 }
 
 .whimsy-spec-row {
@@ -259,6 +307,7 @@
     gap: 0.75rem;
     padding: 0.42rem 0;
     border-bottom: 1px solid var(--outline-soft);
+    min-width: 0;
 }
 
 .whimsy-spec-row:last-child {
@@ -267,7 +316,7 @@
 
 .whimsy-spec-label {
     font-family: var(--font-body);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -277,20 +326,25 @@
 
 .whimsy-spec-value {
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: 0.73rem;
     font-weight: 600;
     color: var(--ink);
     text-align: right;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
 }
 
 /* ── Card Footer ──────────────────────────────────────────── */
 .whimsy-card-footer {
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding-top: 0.75rem;
+    padding-top: 0.65rem;
     border-top: 1.5px solid var(--outline-soft);
 }
 
@@ -303,7 +357,10 @@
 }
 
 .whimsy-add-btn {
-    padding: 0.5rem 0.95rem;
+    min-width: 112px;
+    height: 36px;
+    box-sizing: border-box;
+    padding: 0 0.85rem;
     border-radius: 8px;
     background-color: var(--surface-low);
     border: 2px solid var(--ink);
@@ -314,6 +371,9 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
     white-space: nowrap;
     transition: background-color 0.14s ease, color 0.14s ease,
@@ -330,76 +390,169 @@
     box-shadow: none;
 }
 
-.whimsy-add-btn.is-added {
-    background-color: var(--mint-deep);
+/* ── Tactile Quantity Stepper ─────────────────────────────── */
+.whimsy-qty-stepper {
+    min-width: 112px;
+    height: 36px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: stretch;
+    justify-content: space-between;
+    border-radius: 8px;
+    background-color: var(--mint-soft);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-sm);
+    overflow: hidden;
+}
+
+.whimsy-qty-btn {
+    width: 32px;
+    flex-shrink: 0;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.whimsy-qty-btn:first-child {
+    border-right: 1.5px solid var(--ink);
+}
+
+.whimsy-qty-btn:last-child {
+    border-left: 1.5px solid var(--ink);
+}
+
+.whimsy-qty-btn:hover {
+    background-color: var(--coral-deep);
     color: #ffffff;
+}
+
+.whimsy-qty-btn:active {
+    background-color: var(--ink);
+    color: #ffffff;
+}
+
+.whimsy-qty-value {
+    flex: 1;
+    min-width: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    background-color: var(--surface-card);
 }
 
 /* ── Mobile Horizontal Split-Row Card Redesign ────────────── */
 @media (max-width: 640px) {
+    .flip-card-wrap,
+    .flip-card-inner,
     .whimsy-product-card {
-        padding: 0.875rem;
-        gap: 0.65rem;
+        height: 224px;
+    }
+
+    .whimsy-product-card {
+        padding: 0.75rem;
+        gap: 0.5rem;
     }
 
     .stomp-pedal-btn {
-        top: 0.75rem;
-        right: 0.75rem;
-        padding: 0.25rem 0.45rem;
+        top: 0.65rem;
+        right: 0.65rem;
+        padding: 0.22rem 0.45rem;
     }
 
     .whimsy-card-front {
         display: grid;
         grid-template-columns: 100px minmax(0, 1fr);
-        gap: 0.85rem;
+        gap: 0.75rem;
         align-items: center;
     }
 
     .whimsy-image-box {
         width: 100px;
         height: 100px;
+        flex: none;
     }
 
     .whimsy-copy {
         padding-right: 4.5rem;
+        min-width: 0;
     }
 
     .whimsy-product-name {
-        font-size: 1.05rem;
+        font-size: 1rem;
     }
 
     .whimsy-product-desc {
-        font-size: 0.8rem;
+        font-size: 0.78rem;
+        line-height: 1.35;
+    }
+
+    .whimsy-card-specs {
+        gap: 0.35rem;
+    }
+
+    .whimsy-specs-header {
+        padding-right: 4.75rem;
+        padding-bottom: 0.25rem;
+        gap: 0.05rem;
+    }
+
+    .whimsy-specs-eyebrow {
+        font-size: 0.6rem;
     }
 
     .whimsy-spec-sheet {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 0.75rem;
-        row-gap: 0.25rem;
+        column-gap: 0.65rem;
+        row-gap: 0.15rem;
+        align-content: space-between;
     }
 
     .whimsy-spec-row {
         flex-direction: column;
         align-items: flex-start;
-        gap: 0.1rem;
-        padding: 0.25rem 0;
+        gap: 0.05rem;
+        padding: 0.12rem 0;
+        border-bottom: none;
+    }
+
+    .whimsy-spec-label {
+        font-size: 0.58rem;
+        line-height: 1.1;
     }
 
     .whimsy-spec-value {
+        font-size: 0.68rem;
+        line-height: 1.2;
         text-align: left;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
         width: 100%;
+    }
+
+    .whimsy-card-footer {
+        padding-top: 0.5rem;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .whimsy-product-card.is-bouncing,
+    .flip-card-inner,
+    .flip-card-wrap.is-bouncing,
     .sound-wave-ring--one,
-    .sound-wave-ring--two,
-    .whimsy-card-specs {
+    .sound-wave-ring--two {
         animation: none;
+        transition: none;
     }
 }

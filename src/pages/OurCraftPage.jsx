@@ -5,7 +5,6 @@ import "./OurCraftPage.css";
 const CRAFT_PARTS = [
     {
         id: "cnc-aluminum",
-        code: "PART-01 // CHASSIS",
         accent: "coral",
         title: "CNC-Milled Aluminum Yokes & Knobs",
         summary:
@@ -14,7 +13,6 @@ const CRAFT_PARTS = [
     },
     {
         id: "beryllium-planar",
-        code: "PART-02 // TRANSDUCER",
         accent: "mint",
         title: "Custom Beryllium & Planar Drivers",
         summary:
@@ -23,7 +21,6 @@ const CRAFT_PARTS = [
     },
     {
         id: "braided-aux",
-        code: "PART-03 // INTERCONNECT",
         accent: "gold",
         title: "Hand-Braided Tangle-Free AUX Cables",
         summary:
@@ -613,37 +610,31 @@ export default function OurCraftPage() {
                         </p>
                     </header>
 
-                    <div className="craft-card-grid">
-                        {CRAFT_PARTS.map((part) => (
-                            <article
+                    <div className="craft-flow-grid">
+                        {CRAFT_PARTS.map((part, idx) => (
+                            <div
                                 key={part.id}
-                                className={`craft-part-card craft-part-card--${part.accent}`}
+                                className={`craft-flow-step craft-flow-step--${idx + 1} craft-flow-step--${part.accent}`}
                             >
-                                <div className="craft-part-top">
-                                    <span className="craft-mono-chip">
-                                        {part.code}
-                                    </span>
-                                    <span
-                                        className={`craft-accent-dot craft-accent-dot--${part.accent}`}
-                                        aria-hidden="true"
-                                    />
-                                </div>
+                                <article
+                                    className={`craft-part-card craft-part-card--${part.accent}`}
+                                >
+                                    <div className="craft-part-visual">
+                                        <PartIllustration id={part.id} />
+                                    </div>
 
-                                <div className="craft-part-visual">
-                                    <PartIllustration id={part.id} />
-                                </div>
+                                    <h3 className="craft-card-title">
+                                        {part.title}
+                                    </h3>
+                                    <p className="craft-card-copy">
+                                        {part.summary}
+                                    </p>
 
-                                <h3 className="craft-card-title">
-                                    {part.title}
-                                </h3>
-                                <p className="craft-card-copy">{part.summary}</p>
-
-                                <ul className="craft-spec-pills">
-                                    {part.specs.map((spec) => (
-                                        <li key={spec}>{spec}</li>
-                                    ))}
-                                </ul>
-                            </article>
+                                    <p className="craft-part-caption">
+                                        {part.specs.join(" · ")}
+                                    </p>
+                                </article>
+                            </div>
                         ))}
                     </div>
                 </section>
@@ -764,13 +755,6 @@ export default function OurCraftPage() {
                 >
                     <div className="craft-cta-card">
                         <div className="craft-cta-copy">
-                            <span className="craft-cta-eyebrow">
-                                <span
-                                    className="craft-led craft-led--coral"
-                                    aria-hidden="true"
-                                />
-                                READY FOR YOUR DESK OR STUDIO
-                            </span>
                             <h2 id="craft-cta-title">
                                 HEAR THE CRAFT IN YOUR HANDS.
                             </h2>
