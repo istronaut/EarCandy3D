@@ -1,0 +1,829 @@
+.craft-page {
+    position: relative;
+    min-height: 100vh;
+    background-color: var(--bg-cream);
+    color: var(--ink);
+    padding-top: 72px;
+    overflow-x: clip;
+}
+
+/* ── Subtle Sunlit Ambient Orbs ───────────────────────────── */
+.craft-ambient-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.craft-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+}
+
+.craft-orb--coral {
+    width: 38vw;
+    height: 38vw;
+    min-width: 280px;
+    min-height: 280px;
+    max-width: 540px;
+    max-height: 540px;
+    top: -10%;
+    right: -8%;
+    background: radial-gradient(
+        circle at 45% 45%,
+        rgba(255, 90, 54, 0.16) 0%,
+        rgba(255, 90, 54, 0) 72%
+    );
+}
+
+.craft-orb--mint {
+    width: 40vw;
+    height: 40vw;
+    min-width: 300px;
+    min-height: 300px;
+    max-width: 580px;
+    max-height: 580px;
+    top: 38%;
+    left: -10%;
+    background: radial-gradient(
+        circle at 40% 40%,
+        rgba(120, 250, 195, 0.3) 0%,
+        rgba(120, 250, 195, 0) 72%
+    );
+}
+
+.craft-orb--gold {
+    width: 36vw;
+    height: 36vw;
+    min-width: 260px;
+    min-height: 260px;
+    max-width: 520px;
+    max-height: 520px;
+    bottom: -10%;
+    right: 12%;
+    background: radial-gradient(
+        circle at 50% 50%,
+        rgba(238, 152, 0, 0.16) 0%,
+        rgba(238, 152, 0, 0) 72%
+    );
+}
+
+/* ── Page Container ───────────────────────────────────────── */
+.craft-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 3.25rem 2.25rem 5.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+}
+
+/* ── 1. Our Story Hero ────────────────────────────────────── */
+.craft-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.craft-hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.craft-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    align-self: flex-start;
+    padding: 0.38rem 0.9rem;
+    border-radius: 999px;
+    background-color: var(--surface-card);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-sm);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+}
+
+.craft-led {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background-color: var(--mint);
+    border: 1.5px solid var(--ink);
+    box-shadow: 0 0 8px rgba(0, 165, 118, 0.5);
+    flex-shrink: 0;
+}
+
+.craft-led--coral {
+    background-color: var(--coral);
+    box-shadow: 0 0 8px rgba(255, 90, 54, 0.5);
+}
+
+.craft-hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.65rem, 5.4vw, 4.35rem);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+}
+
+.craft-hero-lead {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.55;
+    color: var(--ink);
+    max-width: 40rem;
+}
+
+.craft-hero-body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--ink-muted);
+    max-width: 39rem;
+}
+
+/* Right-side Studio Spec Plaque */
+.craft-hero-plaque {
+    border-radius: 24px;
+    background-color: var(--surface-card);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-lg);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+.craft-plaque-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1.5px dashed var(--outline-soft);
+}
+
+.craft-plaque-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+}
+
+.craft-hex-pin {
+    width: 22px;
+    height: 22px;
+    display: inline-block;
+    flex-shrink: 0;
+    border: 1.5px solid var(--ink);
+}
+
+.craft-plaque-dial {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.1rem 1.25rem;
+    border-radius: 16px;
+    background-color: var(--surface-deck);
+    border: 1.5px solid var(--ink);
+}
+
+.craft-dial-well {
+    width: 62px;
+    height: 62px;
+    border-radius: 999px;
+    background-color: var(--surface-high);
+    box-shadow: var(--knob-well-shadow);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.craft-dial-cap {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    background: linear-gradient(145deg, #ffffff 0%, #f3ede6 100%);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-sm);
+    transform: rotate(28deg);
+}
+
+.craft-dial-notch {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 12px;
+    border-radius: 999px;
+    background-color: var(--coral);
+}
+
+.craft-dial-readout {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.craft-dial-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+}
+
+.craft-dial-value {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    line-height: 1.1;
+    color: var(--ink);
+}
+
+.craft-plaque-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+
+.craft-stat-cell {
+    padding: 0.85rem 0.95rem;
+    border-radius: 14px;
+    background-color: var(--surface-low);
+    border: 1.5px solid var(--outline-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.craft-stat-cell dt {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    color: var(--ink-muted);
+}
+
+.craft-stat-cell dd {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.craft-stat-cell dd.is-mint {
+    color: var(--mint-deep);
+}
+
+.craft-stat-cell dd.is-coral {
+    color: var(--coral-deep);
+}
+
+.craft-stat-cell dd.is-gold {
+    color: var(--gold-deep);
+}
+
+/* ── Shared Section Headers ───────────────────────────────── */
+.craft-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.craft-section-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    max-width: 44rem;
+}
+
+.craft-section-index {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--coral-deep);
+}
+
+.craft-section-header h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.6vw, 2.85rem);
+    font-weight: 400;
+    line-height: 1.04;
+    color: var(--ink);
+}
+
+.craft-section-header p {
+    font-family: var(--font-body);
+    font-size: 1.02rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+}
+
+/* ── 2. How Parts Are Built ───────────────────────────────── */
+.craft-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.craft-part-card {
+    border-radius: 22px;
+    background-color: var(--surface-card);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-md);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.craft-part-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hard-lg);
+}
+
+.craft-part-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.craft-mono-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background-color: var(--surface-deck);
+    border: 1.5px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+}
+
+.craft-accent-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    flex-shrink: 0;
+}
+
+.craft-accent-dot--coral {
+    background-color: var(--coral);
+}
+
+.craft-accent-dot--mint {
+    background-color: var(--mint);
+}
+
+.craft-accent-dot--gold {
+    background-color: var(--gold);
+}
+
+.craft-part-visual {
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.craft-part-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.craft-card-title {
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--ink);
+}
+
+.craft-card-copy {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    flex: 1;
+}
+
+.craft-spec-pills {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding-top: 0.5rem;
+    border-top: 1.5px dashed var(--outline-soft);
+}
+
+.craft-spec-pills li {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 8px;
+    background-color: var(--surface-low);
+    border: 1.5px solid var(--outline-soft);
+    color: var(--ink);
+}
+
+.craft-part-card--coral .craft-spec-pills li {
+    background-color: var(--surface-coral-soft);
+    border-color: var(--coral-deep);
+    color: var(--coral-ink);
+}
+
+.craft-part-card--mint .craft-spec-pills li {
+    background-color: var(--mint-soft);
+    border-color: var(--mint-deep);
+    color: var(--mint-ink);
+}
+
+.craft-part-card--gold .craft-spec-pills li {
+    background-color: var(--gold-soft);
+    border-color: var(--gold-deep);
+    color: var(--gold-ink);
+}
+
+/* ── 3. Where They Are Built ──────────────────────────────── */
+.craft-origin-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.craft-origin-card {
+    border-radius: 22px;
+    background-color: var(--surface-card);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.craft-origin-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hard-lg);
+}
+
+.craft-origin-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.35rem;
+    border-bottom: 2px solid var(--ink);
+}
+
+.craft-origin-card--coral .craft-origin-bar {
+    background-color: var(--surface-coral-soft);
+    color: var(--coral-ink);
+}
+
+.craft-origin-card--mint .craft-origin-bar {
+    background-color: var(--mint-soft);
+    color: var(--mint-ink);
+}
+
+.craft-origin-card--gold .craft-origin-bar {
+    background-color: var(--gold-soft);
+    color: var(--gold-ink);
+}
+
+.craft-station-badge {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.craft-step-num {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.craft-origin-body {
+    padding: 1.5rem 1.35rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    flex: 1;
+}
+
+.craft-coords {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+}
+
+.craft-origin-city {
+    font-family: var(--font-heading);
+    font-size: 1.65rem;
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--ink);
+}
+
+.craft-origin-role {
+    font-family: var(--font-body);
+    font-size: 0.96rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+}
+
+.craft-origin-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.85rem 1.35rem;
+    background-color: var(--surface-low);
+    border-top: 1.5px dashed var(--outline-soft);
+}
+
+.craft-origin-route {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+}
+
+/* ── 4. How They Are Tested ───────────────────────────────── */
+.craft-lab-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.craft-lab-card {
+    border-radius: 22px;
+    background-color: var(--surface-card);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-md);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.craft-lab-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hard-lg);
+}
+
+.craft-lab-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.craft-lab-metric {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.24rem 0.6rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--ink);
+}
+
+.craft-lab-metric--mint {
+    background-color: var(--mint-soft);
+    color: var(--mint-ink);
+}
+
+.craft-lab-metric--coral {
+    background-color: var(--surface-coral-soft);
+    color: var(--coral-ink);
+}
+
+.craft-lab-metric--gold {
+    background-color: var(--gold-soft);
+    color: var(--gold-ink);
+}
+
+.craft-lab-meter {
+    width: 100%;
+    margin: 0.25rem 0;
+}
+
+.craft-lab-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.craft-lab-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+}
+
+/* ── 5. Bottom Bridge CTA ─────────────────────────────────── */
+.craft-cta-section {
+    padding-top: 0.5rem;
+}
+
+.craft-cta-card {
+    border-radius: 24px;
+    background-color: var(--gold-soft);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-lg);
+    padding: 2.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.25rem;
+    flex-wrap: wrap;
+}
+
+.craft-cta-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    max-width: 38rem;
+}
+
+.craft-cta-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    align-self: flex-start;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background-color: var(--surface-card);
+    border: 1.5px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+}
+
+.craft-cta-copy h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.8vw, 2.85rem);
+    font-weight: 400;
+    line-height: 1.04;
+    color: var(--gold-ink);
+}
+
+.craft-cta-copy p {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--gold-ink);
+}
+
+.craft-cta-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.craft-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.95rem 1.55rem;
+    border-radius: 12px;
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-md);
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background-color 0.14s ease, transform 0.1s ease,
+        box-shadow 0.1s ease;
+}
+
+.craft-btn:active {
+    transform: translateY(2px);
+    box-shadow: var(--shadow-hard-sm);
+}
+
+.craft-btn--primary {
+    background-color: var(--coral-deep);
+    color: #ffffff;
+}
+
+.craft-btn--primary:hover {
+    background-color: var(--coral);
+}
+
+.craft-btn--secondary {
+    background-color: var(--surface-card);
+    color: var(--ink);
+}
+
+.craft-btn--secondary:hover {
+    background-color: var(--mint-soft);
+    color: var(--mint-ink);
+}
+
+/* ── Responsive Breakpoints ───────────────────────────────── */
+@media (max-width: 1080px) {
+    .craft-hero {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .craft-hero-plaque {
+        max-width: 560px;
+    }
+
+    .craft-card-grid,
+    .craft-origin-grid,
+    .craft-lab-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .craft-container {
+        padding: 2.25rem 1.25rem 4rem;
+        gap: 3.5rem;
+    }
+
+    .craft-card-grid,
+    .craft-origin-grid,
+    .craft-lab-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .craft-cta-card {
+        padding: 1.75rem 1.4rem;
+        gap: 1.5rem;
+    }
+
+    .craft-cta-actions {
+        width: 100%;
+    }
+
+    .craft-btn {
+        flex: 1 1 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .craft-hero-plaque {
+        padding: 1.25rem;
+    }
+
+    .craft-plaque-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .craft-btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .craft-part-card,
+    .craft-origin-card,
+    .craft-lab-card,
+    .craft-btn {
+        transition: none;
+    }
+
+    .craft-part-card:hover,
+    .craft-origin-card:hover,
+    .craft-lab-card:hover {
+        transform: none;
+    }
+}

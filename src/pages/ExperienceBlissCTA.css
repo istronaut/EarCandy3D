@@ -1,73 +1,148 @@
-.experience-bliss-cta {
-    position: relative;
-    height: 100vh;
-    background-color: #000;
+.bliss-bridge-section {
+    padding: 2rem 0 5rem;
+    background-color: var(--bg-cream);
+}
+
+.bliss-bridge-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+}
+
+.bliss-bridge-card {
+    border-radius: 24px;
+    background-color: var(--gold-soft);
+    border: 2px solid var(--ink);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-hard-lg);
     display: flex;
     align-items: center;
-    justify-content: center;
-    overflow: hidden;
+    justify-content: space-between;
+    gap: 2.5rem;
+    flex-wrap: wrap;
 }
 
-.shop-page-preview {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    z-index: 1;
-    pointer-events: none;
+.bliss-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 36rem;
 }
 
-.split {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 50%;
-    background-color: #000;
-    z-index: 2;
-    border: 2px solid white;
+.bliss-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    align-self: flex-start;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background-color: var(--surface-card);
+    border: 1.5px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--ink);
 }
 
-.left {
-    left: 0;
-    border-right: none;
+.bliss-eyebrow i {
+    font-size: 0.95rem;
+    color: var(--coral-deep);
 }
 
-.right {
-    right: 0;
-    border-left: none;
-}
-
-.glass-blur {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(20px);
-    opacity: 0;
-    z-index: 3;
-}
-
-.cta-button {
-    position: relative;
-    z-index: 4;
-    padding: 1rem 2.5rem;
-    background: transparent;
-    color: gold;
-    font-size: 2rem;
+.bliss-copy h2 {
     font-family: var(--font-heading);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    border: 2px solid gold;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background 0.3s ease, color 0.3s ease;
+    font-size: clamp(2rem, 3.8vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--gold-ink);
 }
 
-.cta-button:hover {
-    background: gold;
-    color: #000;
+.bliss-copy p {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--gold-ink);
+}
+
+.bliss-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.bliss-jack-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.95rem 1.35rem;
+    border-radius: 12px;
+    background-color: var(--surface-card);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-md);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.14s ease, transform 0.1s ease;
+}
+
+.bliss-jack-toggle:hover {
+    background-color: var(--mint-soft);
+}
+
+.bliss-jack-toggle:active {
+    transform: translateY(2px);
+    box-shadow: var(--shadow-hard-sm);
+}
+
+.bliss-jack-led {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background-color: var(--surface-dim);
+    border: 2px solid var(--ink);
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bliss-jack-toggle.is-connected .bliss-jack-led {
+    background-color: var(--mint);
+    box-shadow: 0 0 8px rgba(0, 165, 118, 0.55);
+}
+
+.bliss-shop-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.95rem 1.65rem;
+    border-radius: 12px;
+    background-color: var(--coral-deep);
+    color: #ffffff;
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-md);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    transition: background-color 0.14s ease, transform 0.1s ease;
+}
+
+.bliss-shop-cta:hover {
+    background-color: var(--coral);
+}
+
+.bliss-shop-cta:active {
+    transform: translateY(2px);
+    box-shadow: var(--shadow-hard-sm);
+}
+
+@media (max-width: 768px) {
+    .bliss-bridge-inner {
+        padding: 0 1.25rem;
+    }
+
+    .bliss-bridge-card {
+        padding: 1.5rem;
+    }
 }

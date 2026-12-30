@@ -1,206 +1,405 @@
-.responsive-product-card {
-    background-color: var(--header-color);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    overflow: hidden;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    height: 100%;
+.whimsy-product-card {
+    position: relative;
+    border-radius: 18px;
+    background-color: var(--surface-card);
+    border: 2px solid var(--ink);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-warm-md);
     display: flex;
     flex-direction: column;
-    min-height: 380px;
-}
-
-.responsive-product-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-    border-color: var(--accent-color);
-}
-
-.product-image-container {
-    position: relative;
-    width: 100%;
-    height: 200px;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 100%;
     overflow: hidden;
-    background: linear-gradient(135deg, var(--background-color), var(--header-color));
-    flex-shrink: 0;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.product-image-container img {
+.whimsy-product-card:hover {
+    border-color: var(--coral-deep);
+    box-shadow: 0 8px 0 #e7e2db;
+}
+
+.whimsy-product-card.is-specs {
+    border-color: var(--mint-deep);
+    background-color: var(--surface-card);
+}
+
+/* ── Kick-Drum Spring Bounce Animation ────────────────────── */
+.whimsy-product-card.is-bouncing {
+    animation: kickCardBounce 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes kickCardBounce {
+    0% {
+        transform: scale(1) translateY(0);
+    }
+    22% {
+        transform: scale(0.965, 0.945) translateY(4px);
+    }
+    55% {
+        transform: scale(1.018, 1.022) translateY(-6px);
+    }
+    80% {
+        transform: scale(0.996, 0.996) translateY(1px);
+    }
+    100% {
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* ── Expanding Concentric Sound-Wave Ripples ──────────────── */
+.pedal-sound-waves {
+    position: absolute;
+    top: 1.5rem;
+    right: 2.25rem;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.sound-wave-ring {
+    position: absolute;
+    top: -40px;
+    left: -40px;
+    width: 80px;
+    height: 80px;
+    border-radius: 999px;
+    border: 2.5px solid var(--coral);
+    opacity: 0;
+}
+
+.sound-wave-ring--one {
+    animation: soundWaveExpand 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.sound-wave-ring--two {
+    border-color: var(--mint);
+    animation: soundWaveExpand 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.08s
+        forwards;
+}
+
+@keyframes soundWaveExpand {
+    0% {
+        transform: scale(0.25);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(5.4);
+        opacity: 0;
+    }
+}
+
+/* ── Flush-Mounted Stompbox Kick-Drum Pedal Switch ────────── */
+.stomp-pedal-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 12;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.32rem 0.55rem;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #f9f3ec 0%, #dfd9d2 100%);
+    border: 1.5px solid var(--ink);
+    box-shadow: var(--shadow-hard-sm);
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.09s ease, box-shadow 0.09s ease,
+        background 0.14s ease;
+}
+
+.stomp-pedal-btn:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #f3ede6 100%);
+}
+
+.stomp-pedal-btn:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+.stomp-pedal-btn.is-engaged {
+    background: linear-gradient(180deg, #78fac3 0%, #59dda9 100%);
+}
+
+.stomp-led {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background-color: var(--coral);
+    border: 1px solid var(--ink);
+}
+
+.stomp-pedal-btn.is-engaged .stomp-led {
+    background-color: var(--mint-deep);
+}
+
+.stomp-tread {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.stomp-tread span {
+    display: block;
+    width: 10px;
+    height: 1.5px;
+    border-radius: 1px;
+    background-color: var(--ink);
+}
+
+.stomp-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+/* ── Front Content ────────────────────────────────────────── */
+.whimsy-card-front {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+}
+
+.whimsy-image-box {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--surface-low);
+    border: 1.5px solid var(--outline-soft);
+}
+
+.whimsy-image-box img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
     transition: transform 0.3s ease;
 }
 
-.responsive-product-card:hover .product-image-container img {
-    transform: scale(1.05);
+.whimsy-product-card:hover .whimsy-image-box img {
+    transform: scale(1.03);
 }
 
-.product-info {
-    padding: 1.5rem;
+.whimsy-copy {
     display: flex;
     flex-direction: column;
-    flex-grow: 1;
-    justify-content: space-between;
+    gap: 0.3rem;
 }
 
-.product-name {
-    font-family: var(--font-body);
+.whimsy-product-name {
+    font-family: var(--font-heading);
     font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--text-color);
-    margin: 0 0 0.75rem 0;
-    line-height: 1.3;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+    line-height: 1.15;
+}
+
+.whimsy-product-desc {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--ink-muted);
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
 
-.product-description {
-    font-family: var(--font-body);
-    font-size: 0.9rem;
-    color: var(--text-color);
-    opacity: 0.8;
-    margin: 0 0 1.5rem 0;
-    line-height: 1.5;
-    flex-grow: 1;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.product-footer {
+/* ── Technical Datasheet Specs View ───────────────────────── */
+.whimsy-card-specs {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: auto;
-    flex-shrink: 0;
-    gap: 1rem;
+    flex-direction: column;
+    gap: 0.75rem;
+    animation: specsFadeIn 0.24s ease;
 }
 
-.product-price {
-    font-family: var(--font-body);
-    font-size: 1.5rem;
+@keyframes specsFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.whimsy-specs-header {
+    padding-right: 5.5rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1.5px solid var(--outline-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.whimsy-specs-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
     font-weight: 700;
-    color: var(--accent-color);
-    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--mint-deep);
 }
 
-.add-to-cart-btn {
-    background-color: var(--accent-color);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 0.75rem 1.5rem;
-    font-family: "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
+.whimsy-spec-sheet {
+    display: flex;
+    flex-direction: column;
+}
+
+.whimsy-spec-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.42rem 0;
+    border-bottom: 1px solid var(--outline-soft);
+}
+
+.whimsy-spec-row:last-child {
+    border-bottom: none;
+}
+
+.whimsy-spec-label {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    white-space: nowrap;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
     flex-shrink: 0;
 }
 
-.add-to-cart-btn:hover {
-    background-color: var(--text-color);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+.whimsy-spec-value {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
 }
 
-.add-to-cart-btn:active {
-    transform: translateY(0);
+/* ── Card Footer ──────────────────────────────────────────── */
+.whimsy-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1.5px solid var(--outline-soft);
 }
 
-@media (max-width: 1024px) {
-    .responsive-product-card {
-        min-height: 360px;
-    }
-    
-    .product-image-container {
-        height: 180px;
-    }
+.whimsy-price {
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 768px) {
-    .responsive-product-card {
-        min-height: 340px;
-    }
-    
-    .product-image-container {
-        height: 160px;
-    }
-    
-    .product-info {
-        padding: 1rem;
-    }
-    
-    .product-name {
-        font-size: 1.1rem;
-        margin-bottom: 0.5rem;
-    }
-    
-    .product-description {
-        font-size: 0.85rem;
-        margin-bottom: 1rem;
-        -webkit-line-clamp: 2;
-    }
-    
-    .product-price {
-        font-size: 1.25rem;
-    }
-    
-    .add-to-cart-btn {
-        padding: 0.6rem 1.2rem;
-        font-size: 0.8rem;
-    }
-    
-    .product-footer {
-        gap: 0.75rem;
-    }
+.whimsy-add-btn {
+    padding: 0.5rem 0.95rem;
+    border-radius: 8px;
+    background-color: var(--surface-low);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-sm);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, color 0.14s ease,
+        transform 0.09s ease, box-shadow 0.09s ease;
 }
 
-@media (max-width: 480px) {
-    .responsive-product-card {
-        min-height: 320px;
-    }
-    
-    .product-image-container {
-        height: 140px;
-    }
-    
-    .product-info {
+.whimsy-add-btn:hover {
+    background-color: var(--coral-deep);
+    color: #ffffff;
+}
+
+.whimsy-add-btn:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+.whimsy-add-btn.is-added {
+    background-color: var(--mint-deep);
+    color: #ffffff;
+}
+
+/* ── Mobile Horizontal Split-Row Card Redesign ────────────── */
+@media (max-width: 640px) {
+    .whimsy-product-card {
         padding: 0.875rem;
+        gap: 0.65rem;
     }
-    
-    .product-name {
-        font-size: 1rem;
+
+    .stomp-pedal-btn {
+        top: 0.75rem;
+        right: 0.75rem;
+        padding: 0.25rem 0.45rem;
     }
-    
-    .product-description {
+
+    .whimsy-card-front {
+        display: grid;
+        grid-template-columns: 100px minmax(0, 1fr);
+        gap: 0.85rem;
+        align-items: center;
+    }
+
+    .whimsy-image-box {
+        width: 100px;
+        height: 100px;
+    }
+
+    .whimsy-copy {
+        padding-right: 4.5rem;
+    }
+
+    .whimsy-product-name {
+        font-size: 1.05rem;
+    }
+
+    .whimsy-product-desc {
         font-size: 0.8rem;
     }
-    
-    .product-price {
-        font-size: 1.1rem;
+
+    .whimsy-spec-sheet {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 0.75rem;
+        row-gap: 0.25rem;
     }
-    
-    .add-to-cart-btn {
-        padding: 0.5rem 1rem;
-        font-size: 0.75rem;
-    }
-    
-    .product-footer {
+
+    .whimsy-spec-row {
         flex-direction: column;
-        align-items: stretch;
-        gap: 0.75rem;
+        align-items: flex-start;
+        gap: 0.1rem;
+        padding: 0.25rem 0;
     }
-    
-    .product-price {
-        text-align: center;
+
+    .whimsy-spec-value {
+        text-align: left;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .whimsy-product-card.is-bouncing,
+    .sound-wave-ring--one,
+    .sound-wave-ring--two,
+    .whimsy-card-specs {
+        animation: none;
     }
 }

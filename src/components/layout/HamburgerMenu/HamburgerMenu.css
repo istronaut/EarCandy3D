@@ -1,73 +1,295 @@
 .hamburger-menu-backdrop {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 9999;
-    animation: fadeIn 0.3s ease-out;
+    inset: 0;
+    background: rgba(29, 27, 23, 0.42);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 1990;
+    animation: drawerBackdropIn 0.24s ease-out;
 }
 
 .hamburger-menu-overlay {
     position: fixed;
-    top: 80px;
+    top: 76px;
     right: 0;
-    width: min(70vw, 320px);
-    height: calc(100vh - 80px);
-    z-index: 10000;
+    width: min(86vw, 350px);
+    height: calc(100vh - 76px);
+    z-index: 1995;
 }
 
 .hamburger-menu-content {
-    background-color: var(--header-color);
-    color: var(--text-color);
+    background-color: var(--bg-cream);
+    color: var(--ink);
     width: 100%;
     height: 100%;
-    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.2);
-    padding: 2rem 1.5rem;
+    border-left: 2px solid var(--ink);
+    box-shadow: -8px 0 28px rgba(29, 27, 23, 0.18);
+    padding: 1.25rem 1.25rem 1.75rem;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    border-left: 1px solid rgba(255, 255, 255, 0.1);
-    animation: slideIn 0.3s ease-out;
+    gap: 1.25rem;
     overflow-y: auto;
+    animation: drawerSlideIn 0.3s cubic-bezier(0.22, 1.15, 0.36, 1);
 }
 
-.hamburger-menu-content ul {
+.drawer-deck-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.7rem;
+    border-bottom: 1.5px dashed var(--outline-soft);
+}
+
+.drawer-deck-label,
+.drawer-section-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+}
+
+.drawer-deck-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.drawer-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    border: 1px solid var(--ink);
+}
+
+.drawer-dot--mint {
+    background-color: var(--mint);
+}
+
+.drawer-dot--gold {
+    background-color: var(--gold);
+}
+
+.drawer-dot--coral {
+    background-color: var(--coral);
+}
+
+/* ── Staggered Synth-Key Destinations ── */
+.drawer-synth-keys {
     list-style: none;
     padding: 0;
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
     width: 100%;
 }
 
-.hamburger-menu-content li {
-    margin-bottom: 0.5rem;
-    width: 100%;
+.drawer-synth-key-item {
+    opacity: 0;
+    transform: translateX(18px);
+    animation: synthKeyStagger 0.34s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+    animation-delay: calc(var(--key-idx, 0) * 55ms + 60ms);
 }
 
-.hamburger-menu-content a {
-    color: var(--text-color);
-    text-decoration: none;
+.drawer-synth-key {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     width: 100%;
-    display: block;
-    padding: 1rem 1.5rem;
-    border-radius: 6px;
-    transition: all 0.2s ease;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    background-color: var(--surface-card);
+    border: 2px solid var(--ink);
+    box-shadow: 0 4px 0 var(--ink);
+    color: var(--ink);
     font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    transition:
+        transform 0.14s cubic-bezier(0.22, 1.35, 0.36, 1),
+        box-shadow 0.14s ease,
+        background-color 0.14s ease,
+        color 0.14s ease;
+}
+
+.drawer-synth-key:hover {
+    background-color: var(--coral);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--ink);
+}
+
+.drawer-synth-key:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--ink);
+}
+
+.drawer-key-note {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background-color: var(--surface-deck);
+    border: 1.5px solid var(--outline-soft);
+    color: var(--ink-muted);
+    transition:
+        background-color 0.14s ease,
+        color 0.14s ease,
+        border-color 0.14s ease;
+}
+
+.drawer-synth-key:hover .drawer-key-note {
+    background-color: rgba(29, 27, 23, 0.24);
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+}
+
+/* ── Quick Category Chips ── */
+.drawer-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.drawer-category-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.drawer-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.42rem 0.75rem;
+    border-radius: 999px;
+    background-color: var(--surface-deck);
+    border: 1.5px solid var(--ink);
+    box-shadow: 0 2px 0 var(--ink);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 700;
+    transition:
+        background-color 0.14s ease,
+        color 0.14s ease,
+        transform 0.14s ease;
+}
+
+.drawer-chip:hover {
+    background-color: var(--gold);
+    color: var(--gold-ink);
+    transform: translateY(-1px);
+}
+
+/* ── Synced Sound FX Switch + Utilities ── */
+.drawer-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding-top: 0.85rem;
+    border-top: 1.5px dashed var(--outline-soft);
+}
+
+.drawer-sound-switch {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.72rem 0.9rem;
+    border-radius: 12px;
+    background-color: var(--surface-deck);
+    border: 1.5px solid var(--ink);
+    box-shadow: var(--knob-well-shadow);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background-color 0.16s ease;
+}
+
+.drawer-sound-switch:hover {
+    background-color: var(--surface-card);
+}
+
+.drawer-sound-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.drawer-sound-left i {
     font-size: 1.1rem;
-    font-weight: 500;
-    border: 1px solid transparent;
 }
 
-.hamburger-menu-content a:hover {
-    background: var(--accent-color);
-    color: #fff;
-    border-color: var(--accent-color);
-    transform: translateX(4px);
+.drawer-sound-led {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background-color: var(--surface-dim);
+    border: 1px solid rgba(29, 27, 23, 0.35);
 }
 
-@keyframes fadeIn {
+.drawer-sound-led.is-on {
+    background-color: var(--mint);
+    border-color: var(--mint-deep);
+    box-shadow: 0 0 7px rgba(0, 165, 118, 0.85);
+}
+
+.drawer-sound-state {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background-color: var(--surface-card);
+    border: 1px solid var(--outline-soft);
+    font-size: 0.68rem;
+}
+
+.drawer-sound-switch.is-active .drawer-sound-state {
+    color: var(--mint-deep);
+    border-color: var(--mint);
+}
+
+.drawer-sound-switch.is-muted .drawer-sound-state {
+    color: var(--ink-muted);
+}
+
+.drawer-utility-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.drawer-utility-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.58rem 0.75rem;
+    border-radius: 10px;
+    background-color: var(--surface-card);
+    border: 1.5px solid var(--ink);
+    box-shadow: 0 2px 0 var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink);
+    transition: background-color 0.14s ease, transform 0.14s ease;
+}
+
+.drawer-utility-link i {
+    font-size: 1.05rem;
+}
+
+.drawer-utility-link:hover {
+    background-color: var(--surface-low);
+    transform: translateY(-1px);
+}
+
+@keyframes drawerBackdropIn {
     from {
         opacity: 0;
     }
@@ -76,7 +298,7 @@
     }
 }
 
-@keyframes slideIn {
+@keyframes drawerSlideIn {
     from {
         transform: translateX(100%);
     }
@@ -85,16 +307,30 @@
     }
 }
 
-@media (max-width: 480px) {
-    .hamburger-menu-overlay {
-        width: min(85vw, 280px);
+@keyframes synthKeyStagger {
+    from {
+        opacity: 0;
+        transform: translateX(18px);
     }
-    
-    .hamburger-menu-content {
-        padding: 1.5rem 1rem;
+    to {
+        opacity: 1;
+        transform: translateX(0);
     }
-    
-    .hamburger-menu-content a {
-        padding: 0.875rem 1.25rem;
-        font-size: 1rem;
-    }}
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hamburger-menu-backdrop,
+    .hamburger-menu-content,
+    .drawer-synth-key-item {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .drawer-synth-key,
+    .drawer-chip,
+    .drawer-sound-switch,
+    .drawer-utility-link {
+        transition: none !important;
+    }
+}

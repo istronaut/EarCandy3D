@@ -1,127 +1,93 @@
-import { useState, useCallback } from "react";
+import { Link } from "react-router-dom";
+import { PRODUCTS } from "../data/products";
 import "./ProductShowcase.css";
-import VerticalProductCard from "../components/shared/VerticalProductCard/VerticalProductCard";
-import CarouselVisualizer from "../components/shared/CarouselVisualizer/CarouselVisualizer";
-import templateImg from "/template_img.webp";
+
+const SPOTLIGHT_IDS = [
+    { id: "bassbeast-x", tone: "coral", tag: "AUDIPHILIC", action: "Audition" },
+    { id: "crystalsound-pro", tone: "mint", tag: "XMZ WIRELESS", action: "Explore" },
+    { id: "soundwave-elite", tone: "coral", tag: "AUDIPHILIC", action: "Explore" },
+    { id: "luxury-audio-master", tone: "gold", tag: "XMZ FLAGSHIP", action: "Explore" },
+];
 
 export default function ProductShowcase() {
-    const products = [
-        {
-            name: "Audiomaster Alpha",
-            image: templateImg,
-            description: "High-quality sound with a sleek design.",
-            price: 129.99,
-        },
-        {
-            name: "BassBeast X",
-            image: templateImg,
-            description: "Deep bass and crystal clarity.",
-            price: 159.99,
-        },
-        {
-            name: "CrystalSound Pro",
-            image: templateImg,
-            description: "True wireless experience.",
-            price: 199.99,
-        },
-        {
-            name: "EchoBuds 2",
-            image: templateImg,
-            description: "Alexa built-in, all-day battery.",
-            price: 89.99,
-        },
-        {
-            name: "StudioMaster Elite",
-            image: templateImg,
-            description: "Audiophile-grade clarity for studio use.",
-            price: 249.99,
-        },
-    ];
-
-    const count = products.length;
-    const [activeIndex, setActiveIndex] = useState(0);
-    const [isAnimating, setIsAnimating] = useState(false);
-
-    const navigate = useCallback(
-        (direction) => {
-            if (isAnimating) return;
-            setIsAnimating(true);
-            setActiveIndex((prev) => (prev + direction + count) % count);
-            setTimeout(() => setIsAnimating(false), 420);
-        },
-        [isAnimating, count]
-    );
-
-    // Compute the visual slot offset for each card relative to active.
-    // Returns continuous offsets like -2 (far left), -1 (left peek), 0 (centre), 1 (right peek), 2 (far right).
-    const getSlot = (index) => {
-        let diff = index - activeIndex;
-        const half = Math.floor(count / 2);
-        while (diff > half) diff -= count;
-        while (diff < -half) diff += count;
-        return diff;
-    };
+    const spotlight = SPOTLIGHT_IDS.map((meta) => ({
+        ...meta,
+        product: PRODUCTS.find((p) => p.id === meta.id),
+    })).filter((entry) => entry.product);
 
     return (
-        <div className="product-showcase">
-            <div className="visualizer-container">
-                <CarouselVisualizer />
-            </div>
+        <section
+            className="spotlight-section"
+            aria-label="Featured Hardware Showcase"
+        >
+            <div className="spotlight-inner">
+                <div className="spotlight-header">
+                    <div>
+                        <span className="spotlight-eyebrow">
+                            PATCH BAY // SPOTLIGHT
+                        </span>
+                        <h2 className="spotlight-title">
+                            BUILT FOR PLAYFUL LISTENING
+                        </h2>
+                    </div>
 
-            {/* Left arrow */}
-            <button
-                className="carousel-arrow carousel-arrow--left"
-                onClick={() => navigate(1)}
-                aria-label="Previous product"
-            >
-                &#8249;
-            </button>
+                    <div className="spotlight-wave-pill" aria-hidden="true">
+                        <span className="wave-dot" />
+                        <svg viewBox="0 0 180 28" className="wave-svg">
+                            <path
+                                d="M 0 14 Q 15 2, 30 14 T 60 14 T 90 14 T 120 14 T 150 14 T 180 14"
+                                fill="none"
+                                stroke="#B52603"
+                                strokeWidth="2.5"
+                                strokeLinecap="round"
+                            />
+                        </svg>
+                        <span className="wave-rate">44.1 kHz</span>
+                    </div>
+                </div>
 
-            {/* Cards */}
-            <div className="carousel-stage" aria-live="polite">
-                {products.map((product, index) => {
-                    const slot = getSlot(index);
-
-                    return (
-                        <div
-                            key={index}
-                            className="carousel-item"
-                            data-slot={slot}
-                            onClick={() => slot !== 0 && navigate(slot > 0 ? -1 : 1)}
-                            aria-hidden={slot !== 0}
+                <div className="spotlight-grid">
+                    {spotlight.map(({ product, tone, tag, action }) => (
+                        <Link
+                            key={product.id}
+                            to={`/shop?category=${product.category}`}
+                            className={`spotlight-card spotlight-card--${tone}`}
                         >
-                            <VerticalProductCard product={product} />
-                        </div>
-                    );
-                })}
-            </div>
+                            <div className="spotlight-card-top">
+                                <div className="spotlight-card-img">
+                                    <img
+                                        src={product.image}
+                                        alt={product.name}
+                                        loading="lazy"
+                                    />
+                                </div>
+                                <div className="spotlight-card-copy">
+                                    <span className="spotlight-card-tag">
+                                        {tag}
+                                    </span>
+                                    <h3>{product.name}</h3>
+                                    <p>{product.description}</p>
+                                </div>
+                            </div>
 
-            {/* Right arrow */}
-            <button
-                className="carousel-arrow carousel-arrow--right"
-                onClick={() => navigate(-1)}
-                aria-label="Next product"
-            >
-                &#8250;
-            </button>
-
-            {/* Dot indicators */}
-            <div className="carousel-dots" role="tablist">
-                {products.map((_, index) => (
-                    <button
-                        key={index}
-                        role="tab"
-                        aria-selected={index === activeIndex}
-                        className={`carousel-dot${index === activeIndex ? " carousel-dot--active" : ""}`}
-                        onClick={() => {
-                            if (!isAnimating) {
-                                setActiveIndex(index);
-                            }
-                        }}
-                        aria-label={`Go to product ${index + 1}`}
-                    />
-                ))}
+                            <div className="spotlight-card-footer">
+                                <span className="spotlight-card-price">
+                                    ${product.price.toFixed(2)}
+                                </span>
+                                <span className="spotlight-card-link">
+                                    <span>{action}</span>
+                                    <i
+                                        className="material-icons"
+                                        aria-hidden="true"
+                                    >
+                                        arrow_forward
+                                    </i>
+                                </span>
+                            </div>
+                        </Link>
+                    ))}
+                </div>
             </div>
-        </div>
+        </section>
     );
 }

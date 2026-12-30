@@ -1,0 +1,981 @@
+.customizer-page {
+    min-height: 100vh;
+    background-color: var(--bg-cream);
+    color: var(--ink);
+    padding-top: 72px;
+    overflow-x: clip;
+}
+
+.customizer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.75rem 2.25rem 4.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ── Top Bar ─────────────────────────────────────────────── */
+.customizer-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.customizer-back-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 1.05rem;
+    border-radius: 999px;
+    background-color: var(--surface-card);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-sm);
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--ink);
+    transition: transform 0.12s ease, box-shadow 0.12s ease,
+        background-color 0.15s ease;
+}
+
+.customizer-back-pill:hover {
+    background-color: var(--surface-deck);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-hard-md);
+}
+
+.customizer-back-pill:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 var(--ink);
+}
+
+.customizer-topbar-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+}
+
+.customizer-slot-badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background-color: var(--mint-soft);
+    color: var(--mint-ink);
+    border: 1.5px solid var(--ink);
+}
+
+.customizer-base-model {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+}
+
+/* ── Main Two-Column Grid ────────────────────────────────── */
+.customizer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+}
+
+/* ── Left Column: Studio Preview Pedestal ────────────────── */
+.studio-pedestal-col {
+    position: sticky;
+    top: 90px;
+}
+
+.studio-pedestal-card {
+    border-radius: 22px;
+    background-color: var(--surface-card);
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-hard-lg);
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.studio-pedestal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.studio-readout-pills {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.studio-finish-pill,
+.studio-plate-pill {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink);
+    text-transform: uppercase;
+}
+
+.studio-plate-pill {
+    background-color: var(--surface-deck);
+    color: var(--ink);
+}
+
+.studio-hex {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* Studio Preview Well with Live Finish Frame Tint */
+.studio-stage-well {
+    border-radius: 18px;
+    background: radial-gradient(
+            circle at 50% 38%,
+            var(--finish-glow, rgba(238, 152, 0, 0.14)) 0%,
+            transparent 68%
+        ),
+        var(--finish-bg, var(--surface-low));
+    border: 2.5px solid var(--finish-border, var(--ink));
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.studio-preview-card {
+    width: 100%;
+    max-width: 390px;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.studio-image-frame {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: var(--surface-card);
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-hard-md);
+}
+
+.studio-image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.studio-tint-layer {
+    position: absolute;
+    inset: 0;
+    background-color: var(--finish-overlay, transparent);
+    pointer-events: none;
+    transition: background-color 0.25s ease;
+}
+
+.studio-material-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 0.26rem 0.65rem;
+    border-radius: 999px;
+    background-color: rgba(254, 248, 241, 0.94);
+    border: 1.5px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+}
+
+/* Engraved Yoke Tag Preview */
+.studio-yoke-tag {
+    width: 100%;
+    max-width: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0.85rem;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f6ead8 0%, #e5d2b4 52%, #d8be98 100%);
+    border: 2px solid var(--ink);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75),
+        var(--shadow-hard-sm);
+}
+
+.yoke-rivet {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--ink-muted);
+    border: 1px solid var(--ink);
+    flex-shrink: 0;
+}
+
+.yoke-tag-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.08rem;
+    min-width: 0;
+}
+
+.yoke-tag-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--gold-ink);
+    opacity: 0.8;
+}
+
+.yoke-tag-text {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: var(--ink);
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.yoke-tag-text.is-empty {
+    opacity: 0.45;
+    font-size: 0.78rem;
+}
+
+/* Braided AUX Cable Indicator Strip */
+.studio-cable-strip {
+    width: 100%;
+    max-width: 390px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 12px;
+    background-color: var(--surface-card);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-warm-md);
+}
+
+.cable-jack-cap {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.2rem 0.45rem;
+    border-radius: 6px;
+    background-color: var(--surface-deck);
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+}
+
+.cable-braid-track {
+    height: 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink);
+    box-shadow: inset 0 1px 2px rgba(29, 27, 23, 0.25);
+}
+
+.cable-name-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+}
+
+/* ── Recessed Turntable Angle Dial ───────────────────────── */
+.turntable-deck {
+    border-radius: 16px;
+    background-color: var(--surface-deck);
+    border: 2px solid var(--ink);
+    box-shadow: var(--knob-well-shadow);
+    padding: 0.95rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.turntable-info {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.turntable-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+}
+
+.turntable-hint {
+    font-family: var(--font-body);
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+}
+
+.turntable-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.turntable-dial-well {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.turntable-dial {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background-color: var(--surface-high);
+    border: 2px solid var(--ink);
+    box-shadow: var(--knob-well-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.turntable-dial.is-dragging {
+    cursor: grabbing;
+}
+
+.turntable-dial:focus-visible {
+    outline: 3px solid var(--coral);
+    outline-offset: 2px;
+}
+
+.turntable-dial-cap {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ffffff 0%, #f3ede6 60%, #dfd9d2 100%);
+    border: 2px solid var(--ink);
+    box-shadow: 0 2px 0 var(--ink);
+}
+
+.turntable-dial-marker {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5px;
+    height: 14px;
+    border-radius: 999px;
+    background-color: var(--coral-deep);
+}
+
+.turntable-angle-readout {
+    min-width: 46px;
+    padding: 0.25rem 0.5rem;
+    border-radius: 8px;
+    background-color: var(--ink);
+    color: var(--bg-cream);
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.turntable-detents {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+
+.detent-btn {
+    padding: 0.42rem 0.72rem;
+    border-radius: 10px;
+    background-color: var(--surface-card);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-sm);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.detent-btn:hover {
+    background-color: var(--surface-low);
+}
+
+.detent-btn.is-active {
+    background-color: var(--coral);
+    color: #ffffff;
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 var(--ink);
+}
+
+/* ── Right Column: Customisation Patch Console ───────────── */
+.patch-console-card {
+    border-radius: 22px;
+    background-color: var(--surface-card);
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-hard-lg);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+}
+
+.patch-console-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--ink);
+}
+
+.patch-console-eyebrow {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--coral-deep);
+}
+
+.patch-console-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.55rem, 2.4vw, 2rem);
+    font-weight: 400;
+    line-height: 1.08;
+    color: var(--ink);
+    margin-top: 0.25rem;
+}
+
+.patch-base-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 0.4rem 0.75rem;
+    border-radius: 10px;
+    background-color: var(--surface-deck);
+    border: 1.5px solid var(--ink);
+    flex-shrink: 0;
+}
+
+.patch-base-price span {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+}
+
+.patch-base-price strong {
+    font-family: var(--font-mono);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Patch Control Group */
+.patch-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.patch-group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.patch-group-label {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    color: var(--ink);
+}
+
+.patch-group-selected {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--mint-deep);
+}
+
+/* 1. Shell Finish Swatches */
+.swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.55rem;
+}
+
+.swatch-btn {
+    padding: 0.65rem 0.45rem;
+    border-radius: 12px;
+    background-color: var(--surface-low);
+    border: 2px solid var(--outline-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.12s ease, border-color 0.15s ease,
+        box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.swatch-btn:hover {
+    border-color: var(--ink);
+    background-color: var(--surface-card);
+}
+
+.swatch-btn.is-selected {
+    border-color: var(--ink);
+    background-color: var(--surface-card);
+    box-shadow: var(--shadow-hard-sm);
+    transform: translateY(-2px);
+}
+
+.swatch-chip {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.35);
+}
+
+.swatch-name {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--ink);
+}
+
+.swatch-delta {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+}
+
+/* 2. Pad / Grille Material Synth Push-Buttons */
+.synth-btn-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.synth-push-btn {
+    position: relative;
+    padding: 0.75rem 0.7rem;
+    border-radius: 12px;
+    background-color: var(--surface-low);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease,
+        background-color 0.15s ease;
+}
+
+.synth-push-btn:hover {
+    background-color: var(--surface-card);
+}
+
+.synth-push-btn.is-selected {
+    background-color: var(--surface-coral-soft);
+    transform: translateY(2px);
+    box-shadow: 0 0 0 var(--ink);
+}
+
+.synth-led {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--surface-dim);
+    border: 1.5px solid var(--ink);
+    margin-bottom: 0.15rem;
+}
+
+.synth-push-btn.is-selected .synth-led {
+    background-color: var(--coral);
+    box-shadow: 0 0 0 3px rgba(255, 90, 54, 0.25);
+}
+
+.synth-btn-title {
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.2;
+}
+
+.synth-btn-note {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    line-height: 1.25;
+}
+
+.synth-btn-price {
+    margin-top: 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--coral-deep);
+}
+
+/* 3. Braided AUX Cable Swatches */
+.cable-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.55rem;
+}
+
+.cable-swatch-btn {
+    padding: 0.6rem 0.55rem;
+    border-radius: 12px;
+    background-color: var(--surface-low);
+    border: 2px solid var(--outline-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.15s ease,
+        box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.cable-swatch-btn:hover {
+    border-color: var(--ink);
+    background-color: var(--surface-card);
+}
+
+.cable-swatch-btn.is-selected {
+    border-color: var(--ink);
+    background-color: var(--surface-card);
+    box-shadow: var(--shadow-hard-sm);
+    transform: translateY(-2px);
+}
+
+.cable-swatch-bar {
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink);
+}
+
+.cable-swatch-name {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.cable-swatch-delta {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+}
+
+/* 4. Acoustic Plate Switches */
+.plate-switch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+}
+
+.plate-switch-btn {
+    padding: 0.65rem 0.7rem;
+    border-radius: 12px;
+    background-color: var(--surface-deck);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease,
+        background-color 0.15s ease;
+}
+
+.plate-switch-btn:hover {
+    background-color: var(--surface-card);
+}
+
+.plate-switch-btn.is-selected {
+    background-color: var(--mint-soft);
+    color: var(--mint-ink);
+    transform: translateY(2px);
+    box-shadow: 0 0 0 var(--ink);
+}
+
+.plate-switch-name {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.plate-switch-curve {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+}
+
+.plate-switch-btn.is-selected .plate-switch-curve {
+    color: var(--mint-ink);
+}
+
+/* 5. Custom Yoke Engraving Input */
+.engraving-input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.engraving-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.7rem 0.9rem;
+    border-radius: 12px;
+    background-color: var(--surface-low);
+    border: 2px solid var(--ink);
+    box-shadow: var(--fader-groove-shadow);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.engraving-input:focus {
+    outline: none;
+    background-color: var(--surface-card);
+    border-color: var(--coral-deep);
+}
+
+.engraving-counter {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    padding: 0.45rem 0.65rem;
+    border-radius: 10px;
+    background-color: var(--surface-deck);
+    border: 1.5px solid var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+/* 6. Checkout Bar */
+.patch-checkout-bar {
+    margin-top: 0.25rem;
+    padding-top: 1.1rem;
+    border-top: 2px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.patch-price-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.patch-price-breakdown {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.patch-total-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.patch-total-label {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+}
+
+.patch-total-value {
+    font-family: var(--font-mono);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.add-custom-btn {
+    width: 100%;
+    padding: 0.95rem 1.4rem;
+    border-radius: 14px;
+    background-color: var(--coral);
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-hard-md);
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease,
+        background-color 0.15s ease;
+}
+
+.add-custom-btn:hover {
+    background-color: var(--coral-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--ink);
+}
+
+.add-custom-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--ink);
+}
+
+.patch-feedback-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.72rem 1rem;
+    border-radius: 12px;
+    background-color: var(--mint-soft);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-sm);
+    flex-wrap: wrap;
+}
+
+.feedback-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--mint-ink);
+}
+
+.feedback-led {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--mint);
+    border: 1.5px solid var(--ink);
+}
+
+.feedback-cart-link {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink);
+    padding: 0.32rem 0.75rem;
+    border-radius: 999px;
+    background-color: var(--surface-card);
+    border: 1.5px solid var(--ink);
+    transition: background-color 0.15s ease;
+}
+
+.feedback-cart-link:hover {
+    background-color: var(--bg-cream);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1080px) {
+    .customizer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .studio-pedestal-col {
+        position: static;
+    }
+}
+
+@media (max-width: 720px) {
+    .customizer-container {
+        padding: 1.25rem 1rem 3.25rem;
+    }
+
+    .swatch-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .synth-btn-grid,
+    .plate-switch-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cable-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .swatch-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .studio-pedestal-card,
+    .patch-console-card {
+        padding: 1.05rem;
+    }
+}

@@ -1,35 +1,28 @@
-import { useState } from "react";
 import "./ShopSearch.css";
 
-export default function ShopSearch({ onSearch }) {
-    const [searchTerm, setSearchTerm] = useState("");
-
-    const handleSearch = (e) => {
+export default function ShopSearch({ value = "", onSearch }) {
+    const handleSubmit = (e) => {
         e.preventDefault();
-        onSearch?.(searchTerm);
-    };
-
-    const handleInputChange = (e) => {
-        const value = e.target.value;
-        setSearchTerm(value);
-        // Real-time search as user types
         onSearch?.(value);
     };
 
+    const handleChange = (e) => {
+        onSearch?.(e.target.value);
+    };
+
     return (
-        <div className="shop-search">
-            <form onSubmit={handleSearch} className="search-container">
-                <input
-                    type="text"
-                    placeholder="Search products..."
-                    className="search-input"
-                    value={searchTerm}
-                    onChange={handleInputChange}
-                />
-                <button type="submit" className="search-button">
-                    <i className="material-icons">search</i>
-                </button>
-            </form>
-        </div>
+        <form onSubmit={handleSubmit} className="shop-search" role="search">
+            <i className="material-icons shop-search-icon" aria-hidden="true">
+                search
+            </i>
+            <input
+                type="search"
+                placeholder="Search audio hardware..."
+                aria-label="Search audio hardware"
+                className="shop-search-input"
+                value={value}
+                onChange={handleChange}
+            />
+        </form>
     );
 }

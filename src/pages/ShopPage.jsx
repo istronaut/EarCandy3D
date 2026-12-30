@@ -1,225 +1,463 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo, useCallback, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import "./ShopPage.css";
 import ShopSidebar from "../components/shared/ShopSidebar/ShopSidebar";
 import ShopSearch from "../components/shared/ShopSearch/ShopSearch";
 import ResponsiveProductCard from "../components/shared/ResponsiveProductCard/ResponsiveProductCard";
-import templateImg from "/template_img.webp";
+import { PRODUCTS, MAX_BUDGET, CATEGORIES } from "../data/products";
 
-const allProducts = [
-    {
-        id: 1,
-        name: "Audiomaster Alpha",
-        image: templateImg,
-        description:
-            "High-quality sound with a sleek design perfect for audiophiles.",
-        price: 129.99,
-        category: "headphones",
-        series: "XMZ",
-        rating: 4.5,
-    },
-    {
-        id: 2,
-        name: "BassBeast X",
-        image: templateImg,
-        description:
-            "Deep bass and crystal clarity for an immersive experience.",
-        price: 159.99,
-        category: "headphones",
-        series: "Audiphilic",
-        rating: 4.8,
-    },
-    {
-        id: 3,
-        name: "CrystalSound Pro",
-        image: templateImg,
-        description: "True wireless experience with premium sound quality.",
-        price: 199.99,
-        category: "speakers",
-        series: "XMZ",
-        rating: 4.2,
-    },
-    {
-        id: 4,
-        name: "EchoBuds 2",
-        image: templateImg,
-        description: "Alexa built-in, all-day battery life for convenience.",
-        price: 89.99,
-        category: "accessories",
-        series: "Oompa Loompa",
-        rating: 3.9,
-    },
-    {
-        id: 5,
-        name: "SoundWave Elite",
-        image: templateImg,
-        description: "Premium soundbar with surround sound technology.",
-        price: 299.99,
-        category: "soundbars",
-        series: "Audiphilic",
-        rating: 4.6,
-    },
-    {
-        id: 6,
-        name: "Luxury Audio Master",
-        image: templateImg,
-        description:
-            "High-end luxury audio system for the discerning listener.",
-        price: 799.99,
-        category: "luxury",
-        series: "XMZ",
-        rating: 4.9,
-    },
-    {
-        id: 7,
-        name: "Studio Monitor Pro",
-        image: templateImg,
-        description:
-            "Professional studio monitors for accurate sound reproduction.",
-        price: 449.99,
-        category: "speakers",
-        series: "Audiphilic",
-        rating: 4.7,
-    },
-    {
-        id: 8,
-        name: "Wireless Freedom",
-        image: templateImg,
-        description: "Complete wireless freedom with exceptional battery life.",
-        price: 179.99,
-        category: "headphones",
-        series: "Oompa Loompa",
-        rating: 4.3,
-    },
-];
+const createDefaultFilters = () => ({
+    priceRange: [0, MAX_BUDGET],
+    categories: [],
+    series: [],
+    anc: [],
+    connectivity: [],
+    rating: 0,
+});
 
 function ShopPage() {
-    const [filteredProducts, setFilteredProducts] = useState(allProducts);
-    const [searchTerm, setSearchTerm] = useState("");
-    const [filters, setFilters] = useState({
-        priceRange: [0, 1000],
-        categories: [],
-        series: [],
-        rating: "",
-        sortBy: "featured",
+    const [searchParams, setSearchParams] = useSearchParams();
+    const [searchTerm, setSearchTerm] = useState(
+        () => searchParams.get("q") || ""
+    );
+    const [sortBy, setSortBy] = useState("featured");
+    const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+    const [rubberOffset, setRubberOffset] = useState(0);
+    const [isRebounding, setIsRebounding] = useState(false);
+    const wheelResetTimer = useRef(null);
+    const touchStartY = useRef(null);
+    const [filters, setFilters] = useState(() => {
+        const cat = searchParams.get("category");
+        const initial = createDefaultFilters();
+        if (cat) initial.categories = [cat.toLowerCase()];
+        return initial;
     });
 
+    // Lock body scroll & handle Escape while mobile filter drawer is open
     useEffect(() => {
-        applyFilters();
-    }, [filters, searchTerm]);
+        if (!mobileFiltersOpen) return;
+        const prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        const handleKeyDown = (e) => {
+            if (e.key === "Escape") setMobileFiltersOpen(false);
+        };
+        window.addEventListener("keydown", handleKeyDown);
+        return () => {
+            document.body.style.overflow = prevOverflow;
+            window.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [mobileFiltersOpen]);
 
-    const applyFilters = () => {
-        let filtered = [...allProducts];
+    // Elastic rubberband overscroll at top & bottom boundaries of the product list
+    useEffect(() => {
+        const prefersReduced = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+        if (prefersReduced) return;
 
-        // Apply search filter
-        if (searchTerm) {
-            filtered = filtered.filter(
-                (product) =>
-                    product.name
-                        .toLowerCase()
-                        .includes(searchTerm.toLowerCase()) ||
-                    product.description
-                        .toLowerCase()
-                        .includes(searchTerm.toLowerCase())
-            );
+        const MAX_PULL = 34;
+        const damp = (delta) => MAX_PULL * Math.tanh(delta / 140);
+
+        const triggerRebound = () => {
+            setIsRebounding(true);
+            setRubberOffset(0);
+        };
+
+        const handleWheel = (e) => {
+            if (mobileFiltersOpen) return;
+            const atTop = window.scrollY <= 0;
+            const atBottom =
+                window.scrollY + window.innerHeight >=
+                document.documentElement.scrollHeight - 2;
+
+            if ((atTop && e.deltaY < 0) || (atBottom && e.deltaY > 0)) {
+                setIsRebounding(false);
+                setRubberOffset((prev) => {
+                    const next = prev - e.deltaY * 0.28;
+                    return Math.max(-MAX_PULL, Math.min(MAX_PULL, next));
+                });
+                if (wheelResetTimer.current) {
+                    clearTimeout(wheelResetTimer.current);
+                }
+                wheelResetTimer.current = setTimeout(triggerRebound, 140);
+            }
+        };
+
+        const handleTouchStart = (e) => {
+            if (mobileFiltersOpen) return;
+            touchStartY.current = e.touches[0].clientY;
+            setIsRebounding(false);
+        };
+
+        const handleTouchMove = (e) => {
+            if (mobileFiltersOpen || touchStartY.current === null) return;
+            const dy = e.touches[0].clientY - touchStartY.current;
+            const atTop = window.scrollY <= 0;
+            const atBottom =
+                window.scrollY + window.innerHeight >=
+                document.documentElement.scrollHeight - 2;
+
+            if (atTop && dy > 0) {
+                setRubberOffset(damp(dy));
+            } else if (atBottom && dy < 0) {
+                setRubberOffset(damp(dy));
+            }
+        };
+
+        const handleTouchEnd = () => {
+            touchStartY.current = null;
+            triggerRebound();
+        };
+
+        window.addEventListener("wheel", handleWheel, { passive: true });
+        window.addEventListener("touchstart", handleTouchStart, {
+            passive: true,
+        });
+        window.addEventListener("touchmove", handleTouchMove, {
+            passive: true,
+        });
+        window.addEventListener("touchend", handleTouchEnd, { passive: true });
+
+        return () => {
+            window.removeEventListener("wheel", handleWheel);
+            window.removeEventListener("touchstart", handleTouchStart);
+            window.removeEventListener("touchmove", handleTouchMove);
+            window.removeEventListener("touchend", handleTouchEnd);
+            if (wheelResetTimer.current) clearTimeout(wheelResetTimer.current);
+        };
+    }, [mobileFiltersOpen]);
+
+    // Sync category & search query when user navigates from the top navbar
+    useEffect(() => {
+        const urlQuery = searchParams.get("q");
+        if (urlQuery !== null) {
+            setSearchTerm(urlQuery);
         }
+        const urlCategory = searchParams.get("category")?.toLowerCase() || null;
+        setFilters((prev) => {
+            if (urlCategory) {
+                if (
+                    prev.categories.length === 1 &&
+                    prev.categories[0] === urlCategory
+                ) {
+                    return prev;
+                }
+                return { ...prev, categories: [urlCategory] };
+            }
+            return prev;
+        });
+    }, [searchParams]);
 
-        // Apply price range filter
-        filtered = filtered.filter(
-            (product) =>
-                product.price >= filters.priceRange[0] &&
-                product.price <= filters.priceRange[1]
-        );
+    const handleFiltersChange = useCallback(
+        (nextFilters) => {
+            setFilters(nextFilters);
+            const params = new URLSearchParams(searchParams);
+            if (nextFilters.categories.length === 1) {
+                params.set("category", nextFilters.categories[0]);
+            } else {
+                params.delete("category");
+            }
+            setSearchParams(params, { replace: true });
+        },
+        [searchParams, setSearchParams]
+    );
 
-        // Apply category filter
-        if (filters.categories.length > 0) {
-            filtered = filtered.filter((product) =>
-                filters.categories.includes(product.category)
-            );
-        }
+    const handleResetAll = () => {
+        setSearchTerm("");
+        setSortBy("featured");
+        setFilters(createDefaultFilters());
+        setSearchParams(new URLSearchParams(), { replace: true });
+    };
 
-        // Apply series filter
-        if (filters.series.length > 0) {
-            filtered = filtered.filter((product) =>
-                filters.series.includes(product.series)
-            );
-        }
+    const filteredProducts = useMemo(() => {
+        const query = searchTerm.trim().toLowerCase();
+        const [minPrice, maxPrice] = filters.priceRange;
 
-        // Apply rating filter
-        if (filters.rating) {
-            const minRating = parseInt(filters.rating);
-            filtered = filtered.filter(
-                (product) => product.rating >= minRating
-            );
-        }
+        let list = PRODUCTS.filter((product) => {
+            if (
+                query &&
+                !product.name.toLowerCase().includes(query) &&
+                !product.description.toLowerCase().includes(query)
+            ) {
+                return false;
+            }
+            if (product.price < minPrice || product.price > maxPrice) {
+                return false;
+            }
+            if (
+                filters.categories.length > 0 &&
+                !filters.categories.includes(product.category)
+            ) {
+                return false;
+            }
+            if (
+                filters.series.length > 0 &&
+                !filters.series.includes(product.series)
+            ) {
+                return false;
+            }
+            if (filters.anc.length > 0 && !filters.anc.includes(product.anc)) {
+                return false;
+            }
+            if (
+                filters.connectivity.length > 0 &&
+                !filters.connectivity.some((conn) =>
+                    product.connectivity.includes(conn)
+                )
+            ) {
+                return false;
+            }
+            if (filters.rating > 0 && product.rating < filters.rating) {
+                return false;
+            }
+            return true;
+        });
 
-        // Apply sorting
-        switch (filters.sortBy) {
+        list = [...list];
+        switch (sortBy) {
             case "price-low":
-                filtered.sort((a, b) => a.price - b.price);
+                list.sort((a, b) => a.price - b.price);
                 break;
             case "price-high":
-                filtered.sort((a, b) => b.price - a.price);
+                list.sort((a, b) => b.price - a.price);
                 break;
             case "rating":
-                filtered.sort((a, b) => b.rating - a.rating);
+                list.sort((a, b) => b.rating - a.rating);
                 break;
             case "newest":
-                filtered.sort((a, b) => b.id - a.id);
+                list.sort((a, b) => b.newest - a.newest);
                 break;
             default:
-                // Featured - keep original order
                 break;
         }
+        return list;
+    }, [filters, searchTerm, sortBy]);
 
-        setFilteredProducts(filtered);
-    };
+    // Build active filter pills for the quiet bar above the grid
+    const activePills = useMemo(() => {
+        const pills = [];
+        const catMap = Object.fromEntries(
+            CATEGORIES.map((c) => [c.value, c.label])
+        );
 
-    const handleFiltersChange = (newFilters) => {
-        setFilters(newFilters);
-    };
-
-    const handleSearch = (term) => {
-        setSearchTerm(term);
-    };
+        filters.categories.forEach((cat) =>
+            pills.push({
+                id: `cat-${cat}`,
+                label: catMap[cat] || cat,
+                onRemove: () =>
+                    handleFiltersChange({
+                        ...filters,
+                        categories: filters.categories.filter((c) => c !== cat),
+                    }),
+            })
+        );
+        filters.series.forEach((s) =>
+            pills.push({
+                id: `series-${s}`,
+                label: s,
+                onRemove: () =>
+                    handleFiltersChange({
+                        ...filters,
+                        series: filters.series.filter((item) => item !== s),
+                    }),
+            })
+        );
+        filters.anc.forEach((anc) =>
+            pills.push({
+                id: `anc-${anc}`,
+                label: anc,
+                onRemove: () =>
+                    handleFiltersChange({
+                        ...filters,
+                        anc: filters.anc.filter((item) => item !== anc),
+                    }),
+            })
+        );
+        filters.connectivity.forEach((conn) =>
+            pills.push({
+                id: `conn-${conn}`,
+                label: conn,
+                onRemove: () =>
+                    handleFiltersChange({
+                        ...filters,
+                        connectivity: filters.connectivity.filter(
+                            (item) => item !== conn
+                        ),
+                    }),
+            })
+        );
+        if (filters.rating > 0) {
+            pills.push({
+                id: "rating",
+                label: `${filters.rating}★+`,
+                onRemove: () => handleFiltersChange({ ...filters, rating: 0 }),
+            });
+        }
+        if (filters.priceRange[0] > 0 || filters.priceRange[1] < MAX_BUDGET) {
+            pills.push({
+                id: "price",
+                label: `$${filters.priceRange[0]}–$${filters.priceRange[1]}`,
+                onRemove: () =>
+                    handleFiltersChange({
+                        ...filters,
+                        priceRange: [0, MAX_BUDGET],
+                    }),
+            });
+        }
+        return pills;
+    }, [filters, handleFiltersChange]);
 
     return (
-        <div className="shop-page">
-            <div className="shop-layout">
-                <ShopSidebar onFiltersChange={handleFiltersChange} />
-                <div className="shop-content">
-                    <div className="shop-header">
-                        <h1 className="shop-title">Our Products</h1>
-                        <p className="shop-subtitle">
-                            Discover our premium collection of audio equipment
-                        </p>
-                    </div>
-                    <ShopSearch onSearch={handleSearch} />
-                    <div className="products-info">
+        <main className="shop-page">
+            {/* Moving, bobbing, intersecting heavily blurred abstract background */}
+            <div className="shop-ambient-bg" aria-hidden="true">
+                <div className="ambient-orb ambient-orb--emerald" />
+                <div className="ambient-orb ambient-orb--violet" />
+                <div className="ambient-orb ambient-orb--teal" />
+                <div className="ambient-orb ambient-orb--coral" />
+            </div>
+
+            <div
+                className={`shop-container${isRebounding ? " is-rebounding" : ""}`}
+                style={{
+                    transform:
+                        rubberOffset !== 0
+                            ? `translate3d(0, ${rubberOffset.toFixed(1)}px, 0)`
+                            : undefined,
+                }}
+            >
+                {/* Tight, Refined Catalog Header Bar */}
+                <section
+                    className="catalog-header"
+                    aria-label="Catalog Header"
+                >
+                    <div className="catalog-title-group">
+                        <h1 className="shop-title">ALL PRODUCTS</h1>
                         <span className="products-count">
-                            {filteredProducts.length} product
-                            {filteredProducts.length !== 1 ? "s" : ""} found
+                            {filteredProducts.length}{" "}
+                            {filteredProducts.length === 1
+                                ? "Product"
+                                : "Products"}
                         </span>
                     </div>
-                    <div className="products-grid">
-                        {filteredProducts.length > 0 ? (
-                            filteredProducts.map((product) => (
-                                <ResponsiveProductCard
-                                    key={product.id}
-                                    product={product}
-                                />
-                            ))
-                        ) : (
-                            <div className="no-products">
-                                <p>No products found matching your criteria.</p>
-                                <p>
-                                    Try adjusting your filters or search terms.
-                                </p>
+
+                    <div className="catalog-controls">
+                        <ShopSearch
+                            value={searchTerm}
+                            onSearch={setSearchTerm}
+                        />
+                        <div className="catalog-action-row">
+                            <button
+                                type="button"
+                                className="mobile-filter-trigger"
+                                onClick={() => setMobileFiltersOpen(true)}
+                                aria-expanded={mobileFiltersOpen}
+                            >
+                                <i
+                                    className="material-icons"
+                                    aria-hidden="true"
+                                >
+                                    tune
+                                </i>
+                                <span>Filters</span>
+                                {activePills.length > 0 && (
+                                    <span className="mobile-filter-badge">
+                                        {activePills.length}
+                                    </span>
+                                )}
+                            </button>
+                            <select
+                                className="catalog-sort-select"
+                                aria-label="Sort products"
+                                value={sortBy}
+                                onChange={(e) => setSortBy(e.target.value)}
+                            >
+                                <option value="featured">Sort: Featured</option>
+                                <option value="price-low">
+                                    Price: Low to High
+                                </option>
+                                <option value="price-high">
+                                    Price: High to Low
+                                </option>
+                                <option value="rating">
+                                    Rating: High to Low
+                                </option>
+                                <option value="newest">Newest</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Filter Rail (290px) + Product Grid */}
+                <div className="shop-layout">
+                    <ShopSidebar
+                        filters={filters}
+                        onFiltersChange={handleFiltersChange}
+                        onReset={handleResetAll}
+                        isOpen={mobileFiltersOpen}
+                        onClose={() => setMobileFiltersOpen(false)}
+                        resultCount={filteredProducts.length}
+                    />
+
+                    <section
+                        className="shop-content"
+                        aria-label="Product Listing"
+                    >
+                        {activePills.length > 0 && (
+                            <div className="active-filters-bar">
+                                <span className="active-filters-label">
+                                    Active:
+                                </span>
+                                <div className="active-filter-pills">
+                                    {activePills.map((pill) => (
+                                        <button
+                                            key={pill.id}
+                                            type="button"
+                                            className="active-filter-pill"
+                                            onClick={pill.onRemove}
+                                        >
+                                            <span>{pill.label}</span>
+                                            <i
+                                                className="material-icons"
+                                                aria-hidden="true"
+                                            >
+                                                close
+                                            </i>
+                                        </button>
+                                    ))}
+                                </div>
                             </div>
                         )}
-                    </div>
+
+                        {filteredProducts.length > 0 ? (
+                            <div className="products-grid">
+                                {filteredProducts.map((product) => (
+                                    <ResponsiveProductCard
+                                        key={product.id}
+                                        product={product}
+                                    />
+                                ))}
+                            </div>
+                        ) : (
+                            <div className="no-products">
+                                <h2>NO PRODUCTS FOUND</h2>
+                                <p>
+                                    No hardware matches your current filter
+                                    selection.
+                                </p>
+                                <button
+                                    type="button"
+                                    className="no-products-clear-btn"
+                                    onClick={handleResetAll}
+                                >
+                                    Clear Filters
+                                </button>
+                            </div>
+                        )}
+                    </section>
                 </div>
             </div>
-        </div>
+        </main>
     );
 }
 

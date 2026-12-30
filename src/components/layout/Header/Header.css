@@ -1,82 +1,870 @@
+/* ── Tactile Analog Whimsy Animated Header ── */
 .Header {
     position: fixed;
     top: 0;
     left: 0;
-    padding: 5px;
-    margin: 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    min-width: 100vw;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    height: 76px;
+    background-color: rgba(254, 248, 241, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 2px solid var(--ink);
+    border-left: 2px solid transparent;
+    border-right: 2px solid transparent;
+    border-top: 2px solid transparent;
     border-radius: 0;
-    background-color: var(--header-color);
+    box-shadow: 0 2px 0 rgba(29, 27, 23, 0.04);
     z-index: 2000;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition:
+        top 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        max-width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.28s ease,
+        box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.28s ease;
 }
 
-#hamburger-menu {
-    display: none;
-}
-.brand-and-options {
-    display: flex;
-    align-items: flex-end;
-    gap: 20px;
+/* Scroll-Morph Floating Sunlit-Cream Hardware Deck */
+.Header--scrolled {
+    top: 10px;
+    width: calc(100% - 24px);
+    max-width: 1360px;
+    height: 64px;
+    border-radius: 16px;
+    border: 2px solid var(--ink);
+    background-color: rgba(254, 248, 241, 0.97);
+    box-shadow:
+        0 5px 0 var(--ink),
+        0 14px 28px rgba(29, 27, 23, 0.12);
 }
 
-#nav-icons-div {
-    margin-right: 25px;
+.header-inner {
+    max-width: 1440px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 2rem;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
 }
 
-#nav-icons-div i {
-    margin-left: 10px;
+/* ── Brand + Miniature Flush 3-Bar Analog VU Meter ── */
+.header-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
 }
 
-.header-options {
-    display: flex;
+.header-vu-badge {
+    width: 34px;
+    height: 30px;
+    padding: 5px 5px 4px;
+    border-radius: 8px;
+    background: var(--surface-deck);
+    border: 2px solid var(--ink);
+    box-shadow:
+        inset 0 2px 4px rgba(29, 27, 23, 0.22),
+        0 2px 0 var(--ink);
+    display: inline-flex;
     align-items: flex-end;
-    gap: 20px;
+    justify-content: center;
+    gap: 3px;
+    transition:
+        transform 0.18s cubic-bezier(0.22, 1.35, 0.36, 1),
+        background-color 0.18s ease;
 }
 
-.Header h1,
-.header-option {
-    display: inline-block;
-    font-family: var(--font-heading);
-    margin-bottom: 5px;
+.header-brand:hover .header-vu-badge {
+    transform: translateY(-1px);
+    background: var(--surface-card);
+}
+
+.vu-bar {
+    width: 5px;
+    border-radius: 2px;
+    border: 1px solid var(--ink);
+    transform-origin: bottom center;
+    transition: height 0.2s ease, opacity 0.2s ease;
+}
+
+.vu-bar--1 {
+    height: 44%;
+    background-color: var(--mint);
+}
+
+.vu-bar--2 {
+    height: 74%;
+    background-color: var(--gold);
+}
+
+.vu-bar--3 {
+    height: 56%;
+    background-color: var(--coral);
+}
+
+.header-vu-badge.is-muted .vu-bar {
+    opacity: 0.45;
+}
+
+.header-brand:hover .vu-bar--1 {
+    animation: vuDance1 0.56s ease-in-out infinite alternate;
+}
+
+.header-brand:hover .vu-bar--2 {
+    animation: vuDance2 0.46s ease-in-out infinite alternate;
+}
+
+.header-brand:hover .vu-bar--3 {
+    animation: vuDance3 0.52s ease-in-out infinite alternate;
+}
+
+@keyframes vuDance1 {
+    0% {
+        height: 30%;
+    }
+    50% {
+        height: 88%;
+    }
+    100% {
+        height: 48%;
+    }
+}
+
+@keyframes vuDance2 {
+    0% {
+        height: 92%;
+    }
+    50% {
+        height: 40%;
+    }
+    100% {
+        height: 80%;
+    }
+}
+
+@keyframes vuDance3 {
+    0% {
+        height: 42%;
+    }
+    50% {
+        height: 95%;
+    }
+    100% {
+        height: 34%;
+    }
 }
 
 .Header h1 {
-    color: var(--text-color);
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+    line-height: 1;
+    transition: font-size 0.3s ease;
 }
-.Header h1:hover {
-    color: var(--accent-color);
+
+.Header--scrolled h1 {
+    font-size: 1.65rem;
+}
+
+/* ── Center Tuner Rail Navigation Deck ── */
+.header-nav-deck {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 5px;
+    padding-top: 2px;
+}
+
+.header-options {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.65rem;
+}
+
+.header-nav-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
 }
 
 .header-option {
-    text-decoration: none;
-    font-size: 1.3em;
-    color: var(--text-color);
-    border-radius: 0;
-    border-bottom: 4px solid transparent;
-    transition: border-bottom 0.2s ease, color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.32rem 0.2rem;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    transition: color 0.16s ease, transform 0.16s ease;
 }
 
-.header-option:hover {
-    border-bottom: 4px solid var(--accent-color);
-    color: var(--accent-color);
+.header-nav-item.is-active .header-option {
+    color: var(--ink);
 }
 
-@media (max-width: 900px) {
-    .header-options,
-    #nav-icons-div {
+.header-nav-item:hover .header-option,
+.header-nav-item.is-hovered .header-option {
+    color: var(--coral-deep);
+}
+
+/* Flush Mint-Emerald Active LED */
+.header-nav-led {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background-color: var(--surface-dim);
+    border: 1px solid rgba(29, 27, 23, 0.28);
+    box-shadow: inset 0 1px 1px rgba(29, 27, 23, 0.2);
+    flex-shrink: 0;
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+.header-nav-led.is-on {
+    background-color: var(--mint);
+    border-color: var(--mint-deep);
+    box-shadow:
+        0 0 6px rgba(0, 165, 118, 0.72),
+        inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    transform: scale(1.1);
+}
+
+/* Shop Chevron Toggle */
+.header-shop-chevron {
+    background: transparent;
+    border: none;
+    color: var(--ink-muted);
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition:
+        transform 0.22s cubic-bezier(0.22, 1.35, 0.36, 1),
+        color 0.16s ease,
+        background-color 0.16s ease;
+}
+
+.header-shop-chevron i {
+    font-size: 1.05rem;
+}
+
+.header-shop-chevron:hover {
+    color: var(--coral-deep);
+    background-color: var(--surface-high);
+}
+
+.header-shop-chevron.is-open {
+    transform: rotate(180deg);
+    color: var(--coral-deep);
+}
+
+/* Recessed Milled Silkscreen Tuner Slot */
+.header-tuner-rail {
+    position: relative;
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    background-color: var(--surface-dim);
+    box-shadow: var(--fader-groove-shadow);
+    overflow: visible;
+}
+
+.header-tuner-ticks {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    opacity: 0.45;
+    background-image: repeating-linear-gradient(
+        to right,
+        transparent 0px,
+        transparent 11px,
+        rgba(91, 64, 58, 0.55) 11px,
+        rgba(91, 64, 58, 0.55) 12px
+    );
+}
+
+/* Tactile Coral-Vermilion Tuner Needle */
+.header-tuner-needle {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    height: 9px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--coral) 0%, var(--coral-deep) 100%);
+    border: 1.5px solid var(--ink);
+    box-shadow:
+        0 1.5px 0 var(--ink),
+        0 0 8px rgba(255, 90, 54, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        transform 0.42s cubic-bezier(0.22, 1.35, 0.36, 1),
+        width 0.42s cubic-bezier(0.22, 1.35, 0.36, 1),
+        opacity 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-tuner-needle.is-visible {
+    opacity: 1;
+}
+
+.header-tuner-pip {
+    width: 3px;
+    height: 13px;
+    border-radius: 999px;
+    background-color: var(--bg-cream);
+    border: 1px solid var(--ink);
+    box-shadow: 0 1px 0 var(--ink);
+}
+
+/* ── Patch-Bay Shop Dropdown ── */
+.header-patch-dropdown {
+    position: absolute;
+    top: calc(100% + 18px);
+    left: -14px;
+    width: 440px;
+    padding: 0.9rem;
+    border-radius: 14px;
+    background-color: var(--bg-cream);
+    border: 2px solid var(--ink);
+    box-shadow:
+        0 6px 0 var(--ink),
+        0 18px 34px rgba(29, 27, 23, 0.16);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top left;
+    transition:
+        opacity 0.2s ease,
+        transform 0.26s cubic-bezier(0.22, 1.35, 0.36, 1),
+        visibility 0.2s ease;
+    z-index: 2100;
+}
+
+/* Hover bridge between Shop item and dropdown */
+.header-patch-dropdown::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: 0;
+    right: 0;
+    height: 20px;
+}
+
+.header-patch-dropdown.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.patch-dropdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.2rem 0.6rem;
+    margin-bottom: 0.65rem;
+    border-bottom: 1.5px dashed var(--outline-soft);
+}
+
+.patch-dropdown-title {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+}
+
+.patch-dropdown-led {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background-color: var(--mint);
+    border: 1px solid var(--mint-deep);
+    box-shadow: 0 0 6px rgba(0, 165, 118, 0.7);
+}
+
+.patch-dropdown-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+}
+
+.patch-cat-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.58rem 0.7rem;
+    border-radius: 10px;
+    background-color: var(--surface-card);
+    border: 1.5px solid var(--ink);
+    box-shadow: 0 3px 0 var(--ink);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    font-weight: 700;
+    transition:
+        transform 0.14s cubic-bezier(0.22, 1.35, 0.36, 1),
+        box-shadow 0.14s ease,
+        background-color 0.14s ease,
+        color 0.14s ease;
+}
+
+.patch-cat-btn:last-child {
+    grid-column: 1 / -1;
+}
+
+.patch-cat-btn:hover {
+    background-color: var(--coral);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--ink);
+}
+
+.patch-cat-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--ink);
+}
+
+.patch-cat-ch {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 5px;
+    border-radius: 5px;
+    background-color: var(--surface-deck);
+    border: 1px solid var(--outline-soft);
+    color: var(--ink-muted);
+    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.patch-cat-btn:hover .patch-cat-ch {
+    background-color: rgba(29, 27, 23, 0.22);
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+}
+
+.patch-cat-icon {
+    font-size: 1.05rem;
+    color: var(--coral-deep);
+    transition: color 0.14s ease;
+}
+
+.patch-cat-btn:hover .patch-cat-icon {
+    color: #ffffff;
+}
+
+.patch-cat-label {
+    white-space: nowrap;
+}
+
+/* ── Right-Side Utilities ── */
+#nav-icons-div {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+}
+
+.header-icon-btn {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background-color: var(--surface-card);
+    border: 1.5px solid var(--ink);
+    box-shadow: var(--shadow-hard-sm);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease,
+        transform 0.15s cubic-bezier(0.22, 1.35, 0.36, 1),
+        box-shadow 0.15s ease;
+}
+
+.header-icon-btn i {
+    font-size: 1.15rem;
+}
+
+.header-icon-btn:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 3.5px 0 var(--ink);
+    background-color: var(--surface-low);
+}
+
+.header-icon-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 var(--ink);
+}
+
+/* Global Sound FX Flush Switch */
+.header-sound-btn {
+    background-color: var(--surface-deck);
+    box-shadow: var(--knob-well-shadow);
+    border: 1.5px solid var(--ink);
+}
+
+.header-sound-btn:hover {
+    background-color: var(--surface-card);
+    box-shadow: var(--knob-well-shadow);
+    transform: none;
+}
+
+.header-sound-btn.is-muted {
+    color: var(--ink-muted);
+}
+
+.header-sound-led {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background-color: var(--surface-dim);
+    border: 1px solid rgba(29, 27, 23, 0.35);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.header-sound-led.is-on {
+    background-color: var(--mint);
+    border-color: var(--mint-deep);
+    box-shadow: 0 0 6px rgba(0, 165, 118, 0.85);
+}
+
+/* Expanding Studio Search */
+.header-search-shell {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    transition: gap 0.25s ease;
+}
+
+.header-search-shell.is-open {
+    gap: 0.35rem;
+}
+
+.header-search-form {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition:
+        width 0.32s cubic-bezier(0.22, 1.2, 0.36, 1),
+        opacity 0.22s ease;
+}
+
+.header-search-shell.is-open .header-search-form {
+    width: 210px;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.header-search-input {
+    width: 100%;
+    height: 36px;
+    padding: 0 2rem 0 0.85rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink);
+    background-color: var(--surface-deck);
+    box-shadow: var(--fader-groove-shadow);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    font-weight: 700;
+    outline: none;
+}
+
+.header-search-input::placeholder {
+    color: var(--outline);
+    font-weight: 500;
+}
+
+.header-search-input:focus {
+    background-color: var(--surface-card);
+    border-color: var(--coral-deep);
+}
+
+.header-search-close {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.header-search-close i {
+    font-size: 0.95rem;
+}
+
+.header-search-close:hover {
+    color: var(--coral-deep);
+    background-color: var(--surface-high);
+}
+
+.header-search-trigger.is-open {
+    background-color: var(--coral);
+    color: #ffffff;
+}
+
+/* Cart Button + Live Badge + Mint Sound-Wave Ripple */
+.header-cart-btn {
+    overflow: visible;
+}
+
+.header-cart-ripple {
+    position: absolute;
+    inset: -3px;
+    border-radius: 999px;
+    border: 2.5px solid var(--mint);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.header-cart-btn.is-pulsing .header-cart-ripple {
+    animation: mintSoundWave 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes mintSoundWave {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.95;
+    }
+    100% {
+        transform: scale(1.85);
+        opacity: 0;
+    }
+}
+
+.header-cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background-color: var(--coral-deep);
+    color: #ffffff;
+    border: 1.5px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.header-cart-badge.is-bouncing {
+    animation: badgeSpringBounce 0.56s cubic-bezier(0.22, 1.5, 0.36, 1);
+}
+
+@keyframes badgeSpringBounce {
+    0% {
+        transform: scale(1);
+    }
+    30% {
+        transform: scale(1.45);
+        background-color: var(--mint);
+    }
+    60% {
+        transform: scale(0.88);
+    }
+    100% {
+        transform: scale(1);
+        background-color: var(--coral-deep);
+    }
+}
+
+/* ── Animated Hamburger -> X Button ── */
+#hamburger-menu {
+    display: none;
+    background: var(--surface-card);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    width: 38px;
+    height: 38px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--ink);
+    box-shadow: var(--shadow-hard-sm);
+    padding: 0;
+    transition:
+        background-color 0.16s ease,
+        transform 0.16s ease;
+}
+
+#hamburger-menu.is-open {
+    background-color: var(--coral);
+}
+
+.hamburger-box {
+    position: relative;
+    width: 18px;
+    height: 14px;
+    display: block;
+}
+
+.hamburger-bar {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2.5px;
+    border-radius: 999px;
+    background-color: var(--ink);
+    transition:
+        transform 0.28s cubic-bezier(0.22, 1.35, 0.36, 1),
+        opacity 0.2s ease,
+        top 0.28s cubic-bezier(0.22, 1.35, 0.36, 1),
+        background-color 0.2s ease;
+}
+
+.hamburger-bar--top {
+    top: 0;
+}
+
+.hamburger-bar--mid {
+    top: 5.75px;
+}
+
+.hamburger-bar--bot {
+    top: 11.5px;
+}
+
+#hamburger-menu.is-open .hamburger-bar {
+    background-color: #ffffff;
+}
+
+#hamburger-menu.is-open .hamburger-bar--top {
+    top: 5.75px;
+    transform: rotate(45deg);
+}
+
+#hamburger-menu.is-open .hamburger-bar--mid {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+#hamburger-menu.is-open .hamburger-bar--bot {
+    top: 5.75px;
+    transform: rotate(-45deg);
+}
+
+/* ── Responsive Breakpoints ── */
+@media (max-width: 1080px) {
+    .header-inner {
+        padding: 0 1.25rem;
+        gap: 1rem;
+    }
+
+    .header-options {
+        gap: 1.15rem;
+    }
+
+    .header-search-shell.is-open .header-search-form {
+        width: 165px;
+    }
+}
+
+@media (max-width: 960px) {
+    .header-nav-deck {
         display: none;
     }
+
     #hamburger-menu {
-        display: block;
-        margin-right: 15px;
-        cursor: pointer;
-        font-size: 1.5em;
-        color: var(--text-color);
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 600px) {
+    .Header--scrolled {
+        top: 6px;
+        width: calc(100% - 14px);
+    }
+
+    .header-search-shell.is-open .header-search-form {
+        width: 135px;
+    }
+}
+
+@media (max-width: 480px) {
+    .Header h1 {
+        font-size: 1.45rem;
+    }
+
+    .Header--scrolled h1 {
+        font-size: 1.35rem;
+    }
+
+    .header-profile-btn,
+    .header-search-shell {
+        display: none;
+    }
+}
+
+/* ── Reduced Motion Support ── */
+@media (prefers-reduced-motion: reduce) {
+    .Header,
+    .Header--scrolled,
+    .header-vu-badge,
+    .header-tuner-needle,
+    .header-patch-dropdown,
+    .header-search-form,
+    .header-icon-btn,
+    .header-shop-chevron,
+    .hamburger-bar,
+    .patch-cat-btn {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .header-brand:hover .vu-bar--1,
+    .header-brand:hover .vu-bar--2,
+    .header-brand:hover .vu-bar--3,
+    .header-cart-btn.is-pulsing .header-cart-ripple,
+    .header-cart-badge.is-bouncing {
+        animation: none !important;
     }
 }

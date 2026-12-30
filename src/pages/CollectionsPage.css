@@ -1,0 +1,380 @@
+.collections-page {
+    min-height: 100vh;
+    background-color: var(--bg-cream);
+    color: var(--ink);
+    padding-top: 72px;
+}
+
+.collections-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 2.5rem 2.5rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+/* ── Editorial Header & Filter Tabs ───────────────────────── */
+.collections-header-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.collections-header-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--outline-soft);
+}
+
+.collections-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--ink);
+    line-height: 1.05;
+}
+
+.collections-subtitle {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--ink-muted);
+    max-width: 42rem;
+    line-height: 1.5;
+}
+
+.series-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.series-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    border-radius: 10px;
+    background-color: var(--surface-card);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    box-shadow: 0 2px 0 var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.11s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.11s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.14s ease, color 0.14s ease;
+}
+
+.series-tab:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 0 var(--ink);
+}
+
+.series-tab:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 var(--ink);
+}
+
+.series-tab.is-active {
+    background-color: var(--ink);
+    color: var(--bg-cream);
+}
+
+.series-tab-led {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background-color: var(--surface-dim);
+    border: 1px solid var(--outline);
+    flex-shrink: 0;
+}
+
+.series-tab.is-active .series-tab-led {
+    background-color: var(--mint);
+    border-color: var(--mint);
+}
+
+/* ── 12-Column Editorial Record Sleeve Grid ───────────────── */
+.sleeves-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.75rem;
+}
+
+.sleeve-card {
+    border-radius: 20px;
+    background-color: var(--surface-deck);
+    border: 2px solid var(--ink);
+    box-shadow: 0 6px 0 var(--surface-dim);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.18s ease;
+}
+
+.sleeve-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 0 var(--surface-dim);
+}
+
+.sleeve-card--featured {
+    grid-column: span 6;
+}
+
+.sleeve-card--standard {
+    grid-column: span 4;
+}
+
+/* ── Sleeve Collage Media Headers ─────────────────────────── */
+.sleeve-media {
+    position: relative;
+    background-color: var(--surface-card);
+    border-bottom: 2px solid var(--ink);
+    overflow: hidden;
+    display: grid;
+}
+
+.sleeve-media--triple {
+    height: 288px;
+    grid-template-columns: 2fr 1fr;
+}
+
+.sleeve-media--double {
+    height: 224px;
+    grid-template-columns: 1fr 1fr;
+}
+
+.sleeve-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.sleeve-img--hero,
+.sleeve-img--split-left {
+    border-right: 2px solid var(--ink);
+}
+
+.sleeve-img-stack {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    height: 100%;
+    min-height: 0;
+}
+
+.sleeve-img--stack-top {
+    border-bottom: 2px solid var(--ink);
+}
+
+.sleeve-tag {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.sleeve-tag--cream {
+    background-color: var(--surface-card);
+    color: var(--ink);
+}
+
+.sleeve-tag--coral {
+    background-color: var(--coral);
+    color: var(--ink);
+}
+
+.sleeve-tag--gold-soft {
+    background-color: var(--gold-soft);
+    color: var(--gold-deep);
+}
+
+.sleeve-tag--mint {
+    background-color: var(--mint-soft);
+    color: var(--mint-ink);
+}
+
+/* ── Sleeve Body & Footer ─────────────────────────────────── */
+.sleeve-body {
+    flex: 1;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+
+.sleeve-card--standard .sleeve-body {
+    padding: 1.25rem;
+    gap: 1rem;
+}
+
+.sleeve-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sleeve-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.sleeve-title {
+    font-family: var(--font-heading);
+    font-size: 1.85rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: var(--ink);
+    line-height: 1.1;
+}
+
+.sleeve-card--standard .sleeve-title {
+    font-size: 1.4rem;
+}
+
+.sleeve-mood {
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.sleeve-mood--mint {
+    background-color: var(--mint-soft);
+    color: var(--mint-ink);
+}
+
+.sleeve-mood--gold {
+    background-color: var(--gold);
+    color: var(--ink);
+}
+
+.sleeve-desc {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    line-height: 1.5;
+}
+
+.sleeve-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.875rem;
+    border-top: 1px solid var(--outline-soft);
+    flex-wrap: wrap;
+}
+
+.sleeve-models {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+}
+
+.sleeve-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 10px;
+    border: 2px solid var(--ink);
+    box-shadow: 0 2px 0 var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.11s ease, box-shadow 0.11s ease;
+}
+
+.sleeve-cta i {
+    font-size: 1.05rem;
+}
+
+.sleeve-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 0 var(--ink);
+}
+
+.sleeve-cta:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 var(--ink);
+}
+
+.sleeve-cta--primary {
+    background-color: var(--coral-deep);
+    color: #ffffff;
+}
+
+.sleeve-cta--coral {
+    background-color: var(--coral);
+    color: var(--ink);
+}
+
+.sleeve-cta--surface {
+    background-color: var(--surface-card);
+    color: var(--ink);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 1120px) {
+    .sleeve-card--featured,
+    .sleeve-card--standard {
+        grid-column: span 6;
+    }
+}
+
+@media (max-width: 768px) {
+    .collections-container {
+        padding: 1.5rem 1rem 3.5rem;
+        gap: 1.75rem;
+    }
+
+    .sleeve-card--featured,
+    .sleeve-card--standard {
+        grid-column: span 12;
+    }
+
+    .sleeve-media--triple {
+        height: 220px;
+    }
+
+    .sleeve-media--double {
+        height: 190px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sleeve-card,
+    .series-tab,
+    .sleeve-cta {
+        transition: none;
+    }
+}

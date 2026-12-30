@@ -1,0 +1,823 @@
+.compare-page {
+    min-height: 100vh;
+    background-color: var(--bg-cream);
+    color: var(--ink);
+    padding-top: 72px;
+    overflow-x: clip;
+}
+
+.compare-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 2.5rem 2.5rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* ── Header Bar ───────────────────────────────────────────── */
+.compare-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.75rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--ink);
+    flex-wrap: wrap;
+}
+
+.compare-header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    max-width: 680px;
+}
+
+.compare-back-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    align-self: flex-start;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background-color: var(--surface-card);
+    border: 1.5px solid var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink);
+    transition: background-color 0.14s ease, transform 0.12s ease;
+}
+
+.compare-back-pill i {
+    font-size: 1rem;
+}
+
+.compare-back-pill:hover {
+    background-color: var(--gold-soft);
+}
+
+.compare-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+}
+
+.compare-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, var(--font-size-h1));
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--ink);
+    line-height: 1;
+}
+
+.compare-bench-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    background-color: var(--surface-deck);
+    border: 1.5px solid var(--ink);
+    color: var(--ink-muted);
+}
+
+.compare-subtitle {
+    font-size: 0.96rem;
+    line-height: 1.45;
+    color: var(--ink-muted);
+}
+
+.compare-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* ── Tactile Synth Toggle Switch ──────────────────────────── */
+.synth-diff-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.65rem 1rem;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #ffffff 0%, var(--surface-deck) 100%);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-sm);
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.09s ease, box-shadow 0.09s ease,
+        background 0.16s ease, border-color 0.16s ease;
+}
+
+.synth-diff-toggle:hover {
+    background: linear-gradient(180deg, #ffffff 0%, var(--surface-low) 100%);
+}
+
+.synth-diff-toggle:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+.synth-diff-toggle:focus-visible {
+    outline: 3px solid var(--coral);
+    outline-offset: 2px;
+}
+
+.synth-toggle-led {
+    width: 11px;
+    height: 11px;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink);
+    background-color: var(--surface-dim);
+    flex-shrink: 0;
+    transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.synth-diff-toggle.is-on .synth-toggle-led {
+    background-color: var(--mint);
+    box-shadow: 0 0 0 3px rgba(0, 165, 118, 0.22),
+        0 0 10px rgba(0, 165, 118, 0.65);
+}
+
+.synth-toggle-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+}
+
+.synth-toggle-label {
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.15;
+}
+
+.synth-toggle-meta {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+}
+
+.synth-rocker-track {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    border-radius: 999px;
+    background-color: var(--surface-dim);
+    border: 1.5px solid var(--ink);
+    box-shadow: var(--fader-groove-shadow);
+    flex-shrink: 0;
+    transition: background-color 0.18s ease;
+}
+
+.synth-diff-toggle.is-on .synth-rocker-track {
+    background-color: var(--mint-soft);
+}
+
+.synth-rocker-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 17px;
+    height: 17px;
+    border-radius: 999px;
+    background-color: var(--surface-card);
+    border: 1.5px solid var(--ink);
+    box-shadow: 0 1px 0 var(--ink);
+    transition: transform 0.18s cubic-bezier(0.22, 1.35, 0.36, 1),
+        background-color 0.18s ease;
+}
+
+.synth-diff-toggle.is-on .synth-rocker-thumb {
+    transform: translateX(20px);
+    background-color: var(--mint-deep);
+}
+
+.synth-toggle-state {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    min-width: 24px;
+    text-align: right;
+    color: var(--ink-muted);
+}
+
+.synth-diff-toggle.is-on .synth-toggle-state {
+    color: var(--mint-deep);
+}
+
+/* ── Comparison Desk Shell ────────────────────────────────── */
+.compare-desk-shell {
+    border-radius: 22px;
+    background-color: var(--surface-card);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-warm-lg);
+    overflow: hidden;
+}
+
+.compare-scroll-frame {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.compare-matrix {
+    display: grid;
+    grid-template-columns: minmax(185px, 225px) repeat(3, minmax(245px, 1fr));
+    min-width: 920px;
+}
+
+/* ── Corner Legend Cell ───────────────────────────────────── */
+.compare-corner-cell {
+    padding: 1.5rem 1.35rem;
+    background-color: var(--surface-low);
+    border-right: 1px solid var(--outline-soft);
+    border-bottom: 2px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+
+.compare-corner-top {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.compare-corner-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--coral-deep);
+}
+
+.compare-corner-heading {
+    font-family: var(--font-heading);
+    font-size: 1.55rem;
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--ink);
+}
+
+.compare-corner-desc {
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: var(--ink-muted);
+}
+
+.compare-corner-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.compare-diff-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+}
+
+.compare-summary-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background-color: var(--surface-dim);
+    border: 1px solid var(--ink);
+}
+
+.compare-summary-dot.is-lit {
+    background-color: var(--gold);
+}
+
+.compare-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 9px;
+    background-color: var(--surface-card);
+    border: 1.5px solid var(--ink);
+    box-shadow: var(--shadow-hard-sm);
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    align-self: flex-start;
+    transition: background-color 0.14s ease, transform 0.09s ease,
+        box-shadow 0.09s ease;
+}
+
+.compare-reset-btn i {
+    font-size: 1rem;
+}
+
+.compare-reset-btn:hover {
+    background-color: var(--gold-soft);
+}
+
+.compare-reset-btn:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+/* ── Product Column Headers ───────────────────────────────── */
+.compare-product-col-head {
+    padding: 1.35rem;
+    border-right: 1px solid var(--outline-soft);
+    border-bottom: 2px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    background-color: var(--surface-card);
+}
+
+.compare-product-col-head:last-of-type {
+    border-right: none;
+}
+
+.compare-channel-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.compare-channel-badge {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.18rem 0.5rem;
+    border-radius: 6px;
+    background-color: var(--ink);
+    color: var(--bg-cream);
+}
+
+.compare-finish-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Hardware Selector Dropdown */
+.compare-select-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.compare-select {
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 0.58rem 2.2rem 0.58rem 0.8rem;
+    border-radius: 10px;
+    background-color: var(--surface-low);
+    border: 1.5px solid var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.compare-select:hover {
+    background-color: var(--surface-deck);
+}
+
+.compare-select:focus-visible {
+    outline: 3px solid var(--coral);
+    outline-offset: 1px;
+}
+
+.compare-select-chevron {
+    position: absolute;
+    right: 0.55rem;
+    font-size: 1.2rem;
+    color: var(--ink);
+    pointer-events: none;
+}
+
+/* Studio Photo */
+.compare-photo-frame {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: var(--surface-low);
+    border: 1.5px solid var(--outline-soft);
+    transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.compare-photo-frame:hover {
+    border-color: var(--coral-deep);
+}
+
+.compare-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.28s ease;
+}
+
+.compare-photo-frame:hover .compare-photo-img {
+    transform: scale(1.03);
+}
+
+/* Name + Tabular Price */
+.compare-product-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.compare-product-name {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--ink);
+    transition: color 0.14s ease;
+}
+
+.compare-product-name:hover {
+    color: var(--coral-deep);
+}
+
+.compare-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.compare-product-price {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.compare-tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+.compare-in-cart-pill {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.18rem 0.5rem;
+    border-radius: 999px;
+    background-color: rgba(0, 165, 118, 0.14);
+    color: var(--mint-deep);
+    border: 1px solid rgba(0, 108, 76, 0.3);
+}
+
+/* Tactile Add to Cart Button */
+.compare-add-btn {
+    margin-top: auto;
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    background-color: var(--coral-deep);
+    color: #ffffff;
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-sm);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: background-color 0.14s ease, transform 0.09s ease,
+        box-shadow 0.09s ease;
+}
+
+.compare-add-btn i {
+    font-size: 1.1rem;
+}
+
+.compare-add-btn:hover {
+    background-color: var(--coral);
+}
+
+.compare-add-btn:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+.compare-add-btn.is-added {
+    background-color: var(--mint-deep);
+}
+
+/* ── Section Dividers ─────────────────────────────────────── */
+.compare-section-divider {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.72rem 1.35rem;
+    background-color: var(--surface-deck);
+    border-bottom: 1px solid var(--ink);
+}
+
+.compare-section-title {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: var(--ink);
+}
+
+.compare-section-note {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+}
+
+/* ── Spec Matrix Rows ─────────────────────────────────────── */
+.compare-row {
+    display: contents;
+}
+
+.compare-row-label,
+.compare-row-cell {
+    padding: 0.95rem 1.35rem;
+    border-bottom: 1px solid var(--outline-soft);
+    border-right: 1px solid var(--outline-soft);
+    display: flex;
+    align-items: center;
+    transition: background-color 0.18s ease, opacity 0.18s ease;
+}
+
+.compare-row-cell:last-child {
+    border-right: none;
+}
+
+.compare-row-label {
+    background-color: var(--surface-low);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.compare-row-cell {
+    background-color: var(--surface-card);
+    font-size: 0.92rem;
+    line-height: 1.4;
+    color: var(--ink);
+}
+
+/* Highlight Differences Active State */
+.compare-row.is-diff-row .compare-row-label {
+    background-color: rgba(255, 221, 184, 0.55);
+    color: var(--gold-ink);
+    box-shadow: inset 4px 0 0 var(--gold);
+}
+
+.compare-row.is-diff-row .compare-row-cell {
+    background-color: rgba(255, 221, 184, 0.28);
+}
+
+.compare-row.is-same-row .compare-row-label,
+.compare-row.is-same-row .compare-row-cell {
+    opacity: 0.66;
+}
+
+.compare-diff-badge {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 0.14rem 0.42rem;
+    border-radius: 5px;
+    background-color: var(--gold-soft);
+    color: var(--gold-ink);
+    border: 1px solid var(--gold-deep);
+    flex-shrink: 0;
+}
+
+/* ── Cell Content Treatments ──────────────────────────────── */
+.compare-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border: 1.5px solid var(--ink);
+    background-color: var(--surface-low);
+    color: var(--ink);
+}
+
+.compare-mono-value {
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.compare-text-value {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.compare-rating-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.compare-rating-star {
+    font-size: 1.05rem;
+    color: var(--gold);
+}
+
+.compare-rating-scale {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+}
+
+.compare-anc-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.6rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+}
+
+.compare-anc-badge.is-active-anc {
+    background-color: rgba(0, 165, 118, 0.14);
+    color: var(--mint-deep);
+    border-color: rgba(0, 108, 76, 0.32);
+}
+
+.compare-anc-badge.is-passive {
+    background-color: var(--surface-deck);
+    color: var(--ink-muted);
+    border-color: var(--outline-soft);
+}
+
+.compare-chip-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.compare-conn-chip {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.22rem 0.55rem;
+    border-radius: 7px;
+    background-color: var(--surface-low);
+    border: 1px solid var(--outline);
+    color: var(--ink);
+}
+
+/* Hardware Specs Cell Stack */
+.compare-spec-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    width: 100%;
+}
+
+.compare-spec-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+}
+
+.compare-spec-subkey {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.compare-spec-val {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.compare-spec-empty {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--outline);
+}
+
+/* ── Responsive Layout ────────────────────────────────────── */
+@media (max-width: 1080px) {
+    .compare-container {
+        padding: 2rem 1.5rem 4rem;
+    }
+
+    .compare-matrix {
+        grid-template-columns: minmax(155px, 185px) repeat(3, minmax(220px, 1fr));
+        min-width: 820px;
+    }
+}
+
+@media (max-width: 768px) {
+    .compare-container {
+        padding: 1.5rem 1rem 3.5rem;
+        gap: 1.5rem;
+    }
+
+    .compare-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.15rem;
+    }
+
+    .synth-diff-toggle {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .compare-desk-shell {
+        border-radius: 16px;
+    }
+
+    /* Sticky spec label column during horizontal scroll on mobile/tablet */
+    .compare-matrix {
+        grid-template-columns: 148px repeat(3, minmax(215px, 52vw));
+        min-width: 793px;
+    }
+
+    .compare-corner-cell,
+    .compare-row-label {
+        position: sticky;
+        left: 0;
+        z-index: 3;
+        box-shadow: 2px 0 0 var(--outline-soft);
+    }
+
+    .compare-row.is-diff-row .compare-row-label {
+        background-color: #fde9d0;
+        box-shadow: inset 4px 0 0 var(--gold), 2px 0 0 var(--outline-soft);
+    }
+
+    .compare-corner-cell {
+        padding: 1.1rem 0.95rem;
+    }
+
+    .compare-product-col-head {
+        padding: 1.05rem;
+    }
+
+    .compare-row-label,
+    .compare-row-cell {
+        padding: 0.8rem 0.95rem;
+    }
+
+    .compare-section-divider {
+        padding: 0.65rem 0.95rem;
+    }
+}

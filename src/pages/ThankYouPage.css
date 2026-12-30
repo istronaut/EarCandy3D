@@ -1,0 +1,464 @@
+.thankyou-page {
+    min-height: 100vh;
+    background-color: var(--bg-cream);
+    color: var(--ink);
+    padding-top: 72px;
+}
+
+.thankyou-container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 3rem 2rem 5.5rem;
+}
+
+.thankyou-receipt-card {
+    border-radius: 24px;
+    background-color: var(--surface-card);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-warm-lg);
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+    animation: thankyouReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes thankyouReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Hero Header ──────────────────────────────────────────── */
+.thankyou-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.1rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 2px dashed var(--outline-soft);
+}
+
+.thankyou-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    background-color: var(--mint-soft);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-sm);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--mint-ink);
+}
+
+.thankyou-badge-led {
+    width: 11px;
+    height: 11px;
+    border-radius: 999px;
+    background-color: var(--mint);
+    border: 1.5px solid var(--ink);
+    box-shadow: 0 0 10px var(--mint), 0 0 4px var(--mint);
+}
+
+.thankyou-hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.1rem, 4.6vw, 3.25rem);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+}
+
+.thankyou-subtitle {
+    max-width: 62ch;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+}
+
+.thankyou-meta-strip {
+    width: 100%;
+    margin-top: 0.35rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.85rem;
+}
+
+.thankyou-meta-cell {
+    border-radius: 12px;
+    background-color: var(--surface-low);
+    border: 1.5px solid var(--ink);
+    padding: 0.8rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.thankyou-meta-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+}
+
+.thankyou-meta-value {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.thankyou-meta-value--mint {
+    color: var(--mint-deep);
+}
+
+/* ── Two-Column Receipt Body ──────────────────────────────── */
+.thankyou-body-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.95fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.thankyou-section {
+    border-radius: 16px;
+    background-color: var(--surface-low);
+    border: 1.5px solid var(--ink);
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.thankyou-section--dispatch {
+    background-color: var(--surface-deck);
+}
+
+.thankyou-section-header {
+    padding-bottom: 0.7rem;
+    border-bottom: 1.5px solid var(--outline-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.thankyou-section-header h2 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+}
+
+.thankyou-count-pill,
+.thankyou-dispatch-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink);
+    background-color: var(--surface-card);
+    color: var(--coral-deep);
+}
+
+.thankyou-dispatch-tag {
+    background-color: var(--gold-soft);
+    color: var(--gold-ink);
+}
+
+.thankyou-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.thankyou-item-row {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1.5px solid var(--outline-soft);
+}
+
+.thankyou-item-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.thankyou-item-thumb {
+    width: 64px;
+    height: 64px;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: var(--surface-card);
+    border: 1.5px solid var(--ink);
+    flex-shrink: 0;
+}
+
+.thankyou-item-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.thankyou-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.thankyou-item-info h3 {
+    font-family: var(--font-heading);
+    font-size: 1.08rem;
+    font-weight: 400;
+    color: var(--ink);
+}
+
+.thankyou-item-info p {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.3rem;
+}
+
+.thankyou-item-qty {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.12rem 0.45rem;
+    border-radius: 6px;
+    background-color: var(--surface-card);
+    border: 1px solid var(--ink);
+    color: var(--ink);
+}
+
+.thankyou-item-price {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+.thankyou-totals {
+    padding-top: 0.9rem;
+    border-top: 2px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.thankyou-total-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+}
+
+.thankyou-mono {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.thankyou-mono.is-free {
+    color: var(--mint-deep);
+}
+
+.thankyou-total-row--grand {
+    padding-top: 0.45rem;
+    align-items: baseline;
+}
+
+.thankyou-total-row--grand strong {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--ink);
+}
+
+.thankyou-total-row--grand .thankyou-mono {
+    font-size: 1.45rem;
+}
+
+/* ── Dispatch Summary ─────────────────────────────────────── */
+.thankyou-dispatch-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.thankyou-dispatch-list dt {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-bottom: 0.2rem;
+}
+
+.thankyou-dispatch-list dd {
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.thankyou-jack-stamp {
+    margin-top: 0.25rem;
+    padding: 0.85rem;
+    border-radius: 12px;
+    background-color: var(--surface-card);
+    border: 1.5px solid var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.thankyou-stamp-hex {
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid var(--ink);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.thankyou-stamp-core {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background-color: var(--mint);
+    border: 1.5px solid var(--ink);
+}
+
+.thankyou-jack-stamp strong {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--ink);
+    margin-bottom: 0.15rem;
+}
+
+.thankyou-jack-stamp span {
+    display: block;
+    font-size: 0.76rem;
+    line-height: 1.35;
+    color: var(--ink-muted);
+}
+
+/* ── Fallback State (Direct Navigation) ───────────────────── */
+.thankyou-fallback-box {
+    border-radius: 16px;
+    background-color: var(--surface-low);
+    border: 1.5px solid var(--ink);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.thankyou-fallback-box i {
+    font-size: 2rem;
+    color: var(--mint-deep);
+    flex-shrink: 0;
+}
+
+.thankyou-fallback-box p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+}
+
+/* ── Tactile Action Buttons ───────────────────────────────── */
+.thankyou-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-top: 0.25rem;
+}
+
+.thankyou-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: 12px;
+    border: 2px solid var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow-hard-md);
+    transition: transform 0.14s ease, box-shadow 0.14s ease,
+        background-color 0.14s ease;
+}
+
+.thankyou-btn i {
+    font-size: 1.15rem;
+}
+
+.thankyou-btn:hover {
+    transform: translateY(-2px);
+}
+
+.thankyou-btn:active {
+    transform: translateY(2px);
+    box-shadow: var(--shadow-hard-sm);
+}
+
+.thankyou-btn--primary {
+    background-color: var(--coral);
+    color: #ffffff;
+}
+
+.thankyou-btn--primary:hover {
+    background-color: var(--coral-deep);
+}
+
+.thankyou-btn--secondary {
+    background-color: var(--surface-low);
+    color: var(--ink);
+}
+
+.thankyou-btn--secondary:hover {
+    background-color: var(--gold-soft);
+}
+
+@media (max-width: 860px) {
+    .thankyou-container {
+        padding: 2rem 1.25rem 4rem;
+    }
+
+    .thankyou-receipt-card {
+        padding: 1.5rem;
+    }
+
+    .thankyou-body-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .thankyou-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

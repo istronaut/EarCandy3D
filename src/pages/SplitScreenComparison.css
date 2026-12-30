@@ -1,155 +1,559 @@
-/* Overall container for the split screen */
-.split-screen-container {
+.hero-section {
+    padding-top: 96px;
+    padding-bottom: 3rem;
+    background-color: var(--bg-cream);
+}
+
+.hero-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.hero-heading-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.hero-display-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-transform: uppercase;
+}
+
+.hero-deck-code {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    padding-bottom: 0.35rem;
+}
+
+/* ── Sunlit Editorial Hardware Chassis ────────────────────── */
+.hero-chassis {
+    border-radius: 24px;
+    background-color: var(--surface-deck);
+    border: 2px solid var(--ink);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-warm-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* ── Split-Screen Stage ───────────────────────────────────── */
+.hero-split-stage {
     position: relative;
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden; /* Prevents scrollbars if content overflows */
-    cursor: default; /* Default cursor for the background */
+    height: 440px;
+    border-radius: 16px;
+    border: 2px solid var(--ink);
+    overflow: hidden;
+    user-select: none;
+    background-color: var(--surface-low);
 }
 
-/* --- Content Pages with Headphone Models --- */
-/* Container for both content panels (minimal and funky) */
-.content-layer {
+.hero-layer {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1; /* Below the divider */
-    pointer-events: none; /* Allows mouse events to pass through to the slider divider */
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2rem 3.5rem;
 }
 
-/* Individual content panel (minimal or funky) */
-.content-panel {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: auto; /* Re-enable pointer events for specific content (e.g., text selection) */
+.hero-layer--funky {
+    background-color: var(--surface-coral-soft);
 }
 
-.minimal-page {
-    z-index: 1; /* Behind funky page */
+.hero-layer--minimal {
+    background-color: var(--surface-card);
 }
 
-.funky-page {
-    z-index: 2; /* On top of minimal page */
+.hero-layer-copy {
+    width: 44%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
 }
 
-/* --- Layer 3: The Slider Divider --- */
-.split-divider {
-    position: absolute;
-    top: 0;
-    width: 6px; /* Default width of the divider line */
-    height: 100vh;
-    background: linear-gradient(
-        to bottom,
-        transparent 0%,
-        var(--accent-color) 20%,
-        var(--accent-color) 80%,
-        transparent 100%
-    );
-    cursor: col-resize; /* Cursor indicates horizontal resizing */
-    z-index: 1000; /* Highest z-index to be always on top */
-    transform: translateX(
-        -50%
-    ); /* Centers the 6px line on the `left` percentage */
-    transition: width 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; /* Smooth hover effects */
-    pointer-events: auto; /* Enable interaction with the divider itself */
+.hero-layer-copy h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.06;
+    color: var(--ink);
+    text-transform: uppercase;
 }
 
-/* Hover and dragging states for the divider */
-.split-divider:hover,
-.split-divider.dragging {
-    width: 8px; /* Wider on hover/drag */
-    background: linear-gradient(
-        to bottom,
-        transparent 0%,
-        var(--accent-color) 10%,
-        var(--accent-color) 90%,
-        transparent 100%
-    );
-    box-shadow: 0 0 20px rgba(0, 144, 99, 0.5); /* Subtle glow */
+.hero-layer-copy p {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    max-width: 24rem;
+    color: var(--ink-muted);
 }
 
-/* The circular handle in the middle of the divider */
-.divider-handle {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(
-        -50%,
-        -50%
-    ); /* Centers the handle within the divider */
-    width: 24px;
-    height: 60px;
-    background: var(--accent-color);
-    border-radius: 12px; /* Rounded rectangle shape */
+.hero-layer--funky .hero-layer-copy p {
+    color: var(--coral-ink);
+}
+
+.channel-tag {
+    display: inline-flex;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.channel-tag--minimal {
+    background-color: var(--mint-soft);
+    color: var(--mint-ink);
+}
+
+.channel-tag--funky {
+    background-color: var(--surface-card);
+    color: var(--coral-deep);
+}
+
+.hero-layer-art {
+    width: 44%;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-    transition: all 0.2s ease;
 }
 
-/* Handle size increase on hover/drag */
-.split-divider:hover .divider-handle,
-.split-divider.dragging .divider-handle {
-    width: 28px;
-    height: 70px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+.hero-layer-art img {
+    width: 340px;
+    height: 340px;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 2px solid var(--ink);
+    box-shadow: 0 6px 0 var(--ink);
 }
 
-/* The three small dots within the handle */
-.handle-dots {
+.hero-layer--minimal .hero-layer-art img {
+    box-shadow: var(--shadow-warm-md);
+}
+
+.hero-split-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--ink);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.hero-split-pill {
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    background-color: var(--surface-card);
+    border: 1.5px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+}
+
+.hero-stage-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 30;
+}
+
+/* ── Flush Integrated Crossfader Rail ─────────────────────── */
+.hero-crossfader-rail {
+    border-radius: 12px;
+    background-color: var(--surface-low);
+    border: 1.5px solid var(--outline-soft);
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.rail-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+}
+
+.rail-label--minimal {
+    color: var(--mint-deep);
+}
+
+.rail-label--funky {
+    color: var(--coral-deep);
+}
+
+.rail-track-wrap {
+    position: relative;
+    flex: 1;
+    height: 28px;
+    display: flex;
+    align-items: center;
+}
+
+.rail-ticks {
+    position: absolute;
+    inset: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.tick {
+    width: 1px;
+    height: 8px;
+    background-color: var(--outline-soft);
+}
+
+.tick--major {
+    height: 14px;
+    background-color: var(--outline);
+}
+
+.tick--center {
+    height: 18px;
+    width: 1.5px;
+    background-color: var(--ink);
+}
+
+.rail-groove {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background-color: var(--surface-dim);
+    border: 1.5px solid var(--ink);
+    box-shadow: var(--fader-groove-shadow);
+}
+
+.rail-cap {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 24px;
+    border-radius: 6px;
+    background-color: var(--surface-card);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.rail-cap-notch {
+    width: 2.5px;
+    height: 14px;
+    border-radius: 999px;
+    background-color: var(--coral-deep);
+}
+
+.rail-range-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 10;
+}
+
+/* ── Flush Embedded Control Deck ──────────────────────────── */
+.hero-control-deck {
+    border-radius: 16px;
+    background-color: var(--surface-low);
+    border: 1.5px solid var(--outline-soft);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.deck-left {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.vibe-knob-module {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+}
+
+.vibe-knob-ring {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vibe-knob-ticks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.vibe-knob-well {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background-color: var(--surface-dim);
+    border: 1.5px solid var(--ink);
+    box-shadow: var(--knob-well-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.vibe-knob-well:active,
+.vibe-knob-well.is-dragging {
+    cursor: grabbing;
+}
+
+.vibe-knob-well.is-dragging .vibe-knob-cap {
+    transition: none;
+}
+
+.vibe-knob-cap {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background-color: var(--surface-card);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-sm);
+    position: relative;
+    display: block;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vibe-knob-pointer {
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5px;
+    height: 12px;
+    border-radius: 999px;
+    background-color: var(--coral-deep);
+}
+
+.vibe-knob-readout {
     display: flex;
     flex-direction: column;
-    gap: 3px;
 }
 
-.handle-dots span {
-    width: 4px;
-    height: 4px;
-    background: white;
-    border-radius: 50%; /* Make them circular */
-    opacity: 0.8;
+.vibe-knob-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
 }
 
-.split-divider:hover .handle-dots span,
-.split-divider.dragging .handle-dots span {
-    opacity: 1; /* Dots become fully opaque on hover/drag */
+.vibe-knob-mode {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    color: var(--ink);
+    letter-spacing: 0.03em;
 }
 
-/* --- Mobile Responsiveness --- */
-@media (max-width: 768px) {
-    .split-divider {
-        width: 8px;
-    }
-    .split-divider:hover,
-    .split-divider.dragging {
-        width: 12px;
-    }
-    .divider-handle {
-        width: 28px;
-        height: 80px;
-    }
-    .split-divider:hover .divider-handle,
-    .split-divider.dragging .divider-handle {
-        width: 32px;
-        height: 90px;
+.vibe-presets {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.vibe-preset-btn {
+    padding: 0.45rem 0.875rem;
+    border-radius: 8px;
+    background-color: var(--surface-card);
+    border: 1.5px solid var(--outline-soft);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.14s ease, background-color 0.14s ease,
+        transform 0.1s ease;
+}
+
+.vibe-preset-btn:hover {
+    border-color: var(--ink);
+}
+
+.vibe-preset-btn.is-active {
+    background-color: var(--mint-deep);
+    color: #ffffff;
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-sm);
+}
+
+.deck-patch-bridge {
+    flex: 1;
+    min-width: 140px;
+    display: flex;
+    align-items: center;
+}
+
+.deck-jack {
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.deck-jack-hole {
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background-color: var(--ink);
+}
+
+.deck-jack-hole--gold {
+    box-shadow: 0 0 0 2.5px var(--gold);
+}
+
+.deck-jack-hole--mint {
+    box-shadow: 0 0 0 2.5px var(--mint);
+}
+
+.deck-cord-svg {
+    flex: 1;
+    height: 44px;
+    margin: 0 -4px;
+    overflow: visible;
+}
+
+.hero-primary-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    background-color: var(--coral-deep);
+    color: #ffffff;
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-hard-md);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: background-color 0.14s ease, transform 0.12s ease,
+        box-shadow 0.12s ease;
+}
+
+.hero-primary-cta:hover {
+    background-color: var(--coral);
+}
+
+.hero-primary-cta:active {
+    transform: translateY(2px);
+    box-shadow: var(--shadow-hard-sm);
+}
+
+@media (max-width: 1024px) {
+    .hero-inner {
+        padding: 0 1.25rem;
     }
 
-    /* Adjust font sizes for smaller screens if needed */
-    .minimal-content-panel h1,
-    .funky-content-panel h1 {
-        font-size: 3rem; /* Example: smaller font on mobile */
+    .deck-patch-bridge {
+        display: none;
+    }
+
+    .hero-layer {
+        padding: 1.5rem 2rem;
+    }
+
+    .hero-layer-art img {
+        width: 240px;
+        height: 240px;
     }
 }
 
-@media (max-width: 480px) {
-    .minimal-content-panel h1,
-    .funky-content-panel h1 {
-        font-size: 2rem; /* Even smaller on very small screens */
+@media (max-width: 720px) {
+    .hero-split-stage {
+        height: 360px;
+    }
+
+    .hero-layer {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding: 1.25rem;
+        gap: 1rem;
+    }
+
+    .hero-layer-copy {
+        width: 100%;
+        align-items: center;
+    }
+
+    .hero-layer-copy p {
+        display: none;
+    }
+
+    .hero-layer-art {
+        width: 100%;
+    }
+
+    .hero-layer-art img {
+        width: 180px;
+        height: 180px;
+    }
+
+    .hero-control-deck {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-primary-cta {
+        justify-content: center;
     }
 }
