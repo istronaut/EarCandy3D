@@ -1,4 +1,10 @@
-const BASE = import.meta.env.BASE_URL;
+// Use an absolute root path so nested routes like /sound-lab/customize/:id
+// and /collections/:seriesId never resolve images relative to the route path.
+const BASE =
+    typeof window !== "undefined" &&
+    window.location.pathname.startsWith("/EarCandy3D")
+        ? "/EarCandy3D/"
+        : "/";
 
 export const HERO_IMAGES = {
     minimal: `${BASE}products/bright_hero_minimal.jpg`,
