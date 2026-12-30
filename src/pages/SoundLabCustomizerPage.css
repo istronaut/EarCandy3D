@@ -965,19 +965,19 @@
     }
 }
 
-/* ── FLIP & Workbench Entrance Animations ────────────────── */
-@keyframes customizer-frame-pop {
+/* ── Beat 2 & 3: Smooth image glide + gentle transposed fade-in of workbench ── */
+@keyframes customizer-frame-fade {
     from {
         opacity: 0;
-        transform: scale(0.92);
+        transform: translateY(12px) scale(0.95);
     }
     to {
         opacity: 1;
-        transform: scale(1);
+        transform: translateY(0) scale(1);
     }
 }
 
-@keyframes customizer-bloom-up {
+@keyframes customizer-slide-up {
     from {
         opacity: 0;
         transform: translateY(16px);
@@ -988,10 +988,10 @@
     }
 }
 
-@keyframes customizer-console-in {
+@keyframes customizer-slide-left {
     from {
         opacity: 0;
-        transform: translateX(22px);
+        transform: translateX(20px);
     }
     to {
         opacity: 1;
@@ -999,32 +999,74 @@
     }
 }
 
+@keyframes customizer-shell-reveal {
+    from {
+        border-color: transparent;
+        box-shadow: none;
+        background-color: transparent;
+    }
+    to {
+        border-color: var(--ink);
+        box-shadow: var(--shadow-hard-lg);
+        background-color: var(--surface-card);
+    }
+}
+
 .customizer-page--direct .studio-image-frame {
-    animation: customizer-frame-pop 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: customizer-frame-fade 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.customizer-page:not(.customizer-page--direct) .studio-pedestal-card {
+    animation: customizer-shell-reveal 0.56s cubic-bezier(0.16, 1, 0.3, 1) 140ms
+        both;
+}
+
+.customizer-topbar {
+    animation: customizer-slide-up 0.54s cubic-bezier(0.16, 1, 0.3, 1) 180ms
+        both;
 }
 
 .studio-yoke-tag {
-    animation: customizer-bloom-up 0.46s cubic-bezier(0.22, 1, 0.36, 1) 80ms
+    animation: customizer-slide-up 0.56s cubic-bezier(0.16, 1, 0.3, 1) 220ms
         both;
 }
 
 .studio-cable-strip {
-    animation: customizer-bloom-up 0.46s cubic-bezier(0.22, 1, 0.36, 1) 140ms
+    animation: customizer-slide-up 0.56s cubic-bezier(0.16, 1, 0.3, 1) 280ms
         both;
 }
 
 .turntable-deck {
-    animation: customizer-bloom-up 0.48s cubic-bezier(0.22, 1, 0.36, 1) 190ms
+    animation: customizer-slide-up 0.58s cubic-bezier(0.16, 1, 0.3, 1) 340ms
         both;
 }
 
 .patch-console-card {
-    animation: customizer-console-in 0.52s cubic-bezier(0.22, 1, 0.36, 1) 220ms
+    animation: customizer-slide-left 0.62s cubic-bezier(0.16, 1, 0.3, 1) 240ms
         both;
+}
+
+/* Faster delays when visiting customizer URL directly without carousel handoff */
+.customizer-page--direct .customizer-topbar {
+    animation-delay: 40ms;
+}
+.customizer-page--direct .studio-yoke-tag {
+    animation-delay: 100ms;
+}
+.customizer-page--direct .studio-cable-strip {
+    animation-delay: 150ms;
+}
+.customizer-page--direct .turntable-deck {
+    animation-delay: 200ms;
+}
+.customizer-page--direct .patch-console-card {
+    animation-delay: 150ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
     .customizer-page--direct .studio-image-frame,
+    .customizer-page:not(.customizer-page--direct) .studio-pedestal-card,
+    .customizer-topbar,
     .studio-yoke-tag,
     .studio-cable-strip,
     .turntable-deck,

@@ -516,8 +516,148 @@
     }
 }
 
+/* ── Beat 1 Exit Transition: Gentle fade + slight transposition for everything except the active image ── */
+.soundlab-header,
+.soundlab-arrow,
+.soundlab-pedestal-details {
+    transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.soundlab-page.is-exiting .soundlab-header {
+    opacity: 0 !important;
+    transform: translateY(-14px);
+    pointer-events: none;
+}
+
+.soundlab-page.is-exiting .soundlab-arrow--prev {
+    opacity: 0 !important;
+    transform: translate(-18px, -50%);
+    pointer-events: none;
+}
+
+.soundlab-page.is-exiting .soundlab-arrow--next {
+    opacity: 0 !important;
+    transform: translate(18px, -50%);
+    pointer-events: none;
+}
+
+.soundlab-page.is-exiting .soundlab-slide-card:not([data-slot="0"]) {
+    opacity: 0 !important;
+    pointer-events: none;
+    transition: opacity 0.34s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.soundlab-page.is-exiting .soundlab-pedestal-details {
+    opacity: 0 !important;
+    transform: translateX(18px);
+    pointer-events: none;
+}
+
+.soundlab-page.is-exiting .soundlab-slide-card[data-slot="0"] {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    transition: background-color 0.34s ease, border-color 0.34s ease,
+        box-shadow 0.34s ease;
+}
+
+.soundlab-page.is-exiting .soundlab-pedestal-frame {
+    position: relative;
+    z-index: 30;
+}
+
+/* ── Seamless Reverse Return Transition (Customizer → Sound Lab) ── */
+@keyframes soundlabReturnFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes soundlabReturnSlideRight {
+    from {
+        opacity: 0;
+        transform: translateX(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes soundlabReturnCardShell {
+    from {
+        background-color: transparent;
+        border-color: transparent;
+        box-shadow: none;
+    }
+    to {
+        background-color: var(--surface-card);
+        border-color: var(--ink);
+        box-shadow: var(--shadow-hard-lg);
+    }
+}
+
+.soundlab-page.is-returning .soundlab-carousel-viewport {
+    overflow: visible;
+}
+
+.soundlab-page.is-returning .soundlab-header {
+    animation: soundlabReturnFadeUp 0.56s cubic-bezier(0.16, 1, 0.3, 1) 180ms
+        both;
+}
+
+.soundlab-page.is-returning .soundlab-slide-card[data-slot="0"] {
+    animation: soundlabReturnCardShell 0.56s cubic-bezier(0.16, 1, 0.3, 1)
+        160ms both;
+}
+
+.soundlab-page.is-returning .soundlab-pedestal-details {
+    animation: soundlabReturnSlideRight 0.58s cubic-bezier(0.16, 1, 0.3, 1)
+        240ms both;
+}
+
+@keyframes soundlabReturnOpacityOnly {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes soundlabReturnPeekOpacity {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 0.55;
+    }
+}
+
+.soundlab-page.is-returning .soundlab-arrow {
+    animation: soundlabReturnOpacityOnly 0.54s cubic-bezier(0.16, 1, 0.3, 1)
+        280ms both;
+}
+
+.soundlab-page.is-returning .soundlab-slide-card[data-slot="-1"],
+.soundlab-page.is-returning .soundlab-slide-card[data-slot="1"] {
+    animation: soundlabReturnPeekOpacity 0.56s cubic-bezier(0.16, 1, 0.3, 1)
+        320ms both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .soundlab-slide-card {
+    .soundlab-slide-card,
+    .soundlab-page.is-returning .soundlab-header,
+    .soundlab-page.is-returning .soundlab-slide-card,
+    .soundlab-page.is-returning .soundlab-pedestal-details,
+    .soundlab-page.is-returning .soundlab-arrow {
         transition: none;
+        animation: none;
     }
 }

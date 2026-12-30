@@ -6,7 +6,7 @@ import {
     useEffect,
     useLayoutEffect,
 } from "react";
-import { Link, useParams, useLocation } from "react-router-dom";
+import { Link, useParams, useLocation, useNavigate } from "react-router-dom";
 import { PRODUCTS } from "../data/products";
 import { useCart } from "../context/CartContext";
 import { playAuxPlugIn, playKnobTick } from "../utils/audioSynth";
@@ -179,6 +179,7 @@ const MAX_ENGRAVING_LEN = 14;
 export default function SoundLabCustomizerPage() {
     const { id } = useParams();
     const location = useLocation();
+    const navigate = useNavigate();
     const { addToCart } = useCart();
     const fromRect = location.state?.fromRect || null;
 
@@ -214,6 +215,8 @@ export default function SoundLabCustomizerPage() {
             window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (prefersReducedMotion) return;
 
+        window.scrollTo(0, 0);
+
         const toRect = el.getBoundingClientRect();
         if (
             !toRect.width ||
@@ -235,39 +238,38 @@ export default function SoundLabCustomizerPage() {
         const sx = fromRect.width / toRect.width;
         const sy = fromRect.height / toRect.height;
 
-        el.style.transition = "none";
-        el.style.transformOrigin = "center center";
-        el.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
-        el.style.zIndex = "30";
+        el.style.zIndex = "40";
+        el.style.position = "relative";
 
-        // Force reflow so the inverted transform commits before transitioning
-        el.getBoundingClientRect();
-
-        el.style.transition =
-            "transform 0.58s cubic-bezier(0.22, 1, 0.36, 1)";
-        el.style.transform = "none";
+        // Web Animations API guarantees interpolation from frame 0 without browser pre-paint coalescing
+        const anim = el.animate(
+            [
+                {
+                    transform: `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`,
+                },
+                {
+                    transform: "translate3d(0px, 0px, 0) scale(1, 1)",
+                },
+            ],
+            {
+                duration: 840,
+                easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                fill: "both",
+            }
+        );
 
         const cleanup = () => {
-            el.style.transition = "";
-            el.style.transform = "";
-            el.style.transformOrigin = "";
             el.style.zIndex = "";
+            el.style.position = "";
         };
 
-        const handleTransitionEnd = (e) => {
-            if (e.propertyName === "transform") {
-                cleanup();
-            }
+        anim.onfinish = () => {
+            anim.cancel();
+            cleanup();
         };
-
-        el.addEventListener("transitionend", handleTransitionEnd, {
-            once: true,
-        });
-        const fallbackTimer = window.setTimeout(cleanup, 650);
 
         return () => {
-            window.clearTimeout(fallbackTimer);
-            el.removeEventListener("transitionend", handleTransitionEnd);
+            anim.cancel();
             cleanup();
         };
     }, [fromRect]);
@@ -429,6 +431,26 @@ export default function SoundLabCustomizerPage() {
         }, 5000);
     };
 
+    const handleBackToSoundLab = (e) => {
+        e.preventDefault();
+        playKnobTick();
+        const el = imageFrameRef.current;
+        const rect = el ? el.getBoundingClientRect() : null;
+        navigate("/sound-lab", {
+            state: rect
+                ? {
+                      returnUnitId: unit.id,
+                      fromRect: {
+                          left: rect.left,
+                          top: rect.top,
+                          width: rect.width,
+                          height: rect.height,
+                      },
+                  }
+                : { returnUnitId: unit.id },
+        });
+    };
+
     const braidedPatternStyle = {
         backgroundImage: `repeating-linear-gradient(
             -45deg,
@@ -451,7 +473,7 @@ export default function SoundLabCustomizerPage() {
                     <Link
                         to="/sound-lab"
                         className="customizer-back-pill"
-                        onClick={() => playKnobTick()}
+                        onClick={handleBackToSoundLab}
                     >
                         ← Back to Sound Lab
                     </Link>

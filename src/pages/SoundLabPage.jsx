@@ -1,5 +1,5 @@
-import { useState, useEffect, useCallback, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect, useLayoutEffect, useCallback, useRef } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { PRODUCTS } from "../data/products";
 import { playKnobTick } from "../utils/audioSynth";
 import "./SoundLabPage.css";
@@ -46,9 +46,95 @@ const LAB_UNITS = LAB_UNITS_CONFIG.map((cfg) => {
 
 export default function SoundLabPage() {
     const navigate = useNavigate();
-    const [activeIndex, setActiveIndex] = useState(0);
+    const location = useLocation();
+    const returnFromRect = location.state?.fromRect || null;
+    const returnUnitId = location.state?.returnUnitId || null;
+
+    const [activeIndex, setActiveIndex] = useState(() => {
+        if (returnUnitId) {
+            const idx = LAB_UNITS.findIndex((u) => u.id === returnUnitId);
+            if (idx !== -1) return idx;
+        }
+        return 0;
+    });
+    const [isReturning, setIsReturning] = useState(Boolean(returnFromRect));
     const frameRefs = useRef({});
     const total = LAB_UNITS.length;
+
+    // Seamless reverse FLIP glide when returning from the Customizer
+    useLayoutEffect(() => {
+        if (!returnFromRect || !returnUnitId) return;
+        const el = frameRefs.current[returnUnitId];
+        if (!el) return;
+
+        const prefersReduced =
+            typeof window !== "undefined" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (prefersReduced) {
+            setIsReturning(false);
+            return;
+        }
+
+        window.scrollTo(0, 0);
+
+        const toRect = el.getBoundingClientRect();
+        if (
+            !toRect.width ||
+            !toRect.height ||
+            !returnFromRect.width ||
+            !returnFromRect.height
+        ) {
+            setIsReturning(false);
+            return;
+        }
+
+        const dx =
+            returnFromRect.left +
+            returnFromRect.width / 2 -
+            (toRect.left + toRect.width / 2);
+        const dy =
+            returnFromRect.top +
+            returnFromRect.height / 2 -
+            (toRect.top + toRect.height / 2);
+        const sx = returnFromRect.width / toRect.width;
+        const sy = returnFromRect.height / toRect.height;
+
+        el.style.zIndex = "40";
+        el.style.position = "relative";
+
+        const anim = el.animate(
+            [
+                {
+                    transform: `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`,
+                },
+                {
+                    transform: "translate3d(0px, 0px, 0) scale(1, 1)",
+                },
+            ],
+            {
+                duration: 840,
+                easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                fill: "both",
+            }
+        );
+
+        const cleanup = () => {
+            el.style.zIndex = "";
+            el.style.position = "";
+            setIsReturning(false);
+        };
+
+        anim.onfinish = () => {
+            anim.cancel();
+            cleanup();
+        };
+
+        return () => {
+            anim.cancel();
+            el.style.zIndex = "";
+            el.style.position = "";
+        };
+    }, [returnFromRect, returnUnitId]);
 
     const handlePrev = useCallback(() => {
         playKnobTick();
@@ -73,21 +159,22 @@ export default function SoundLabPage() {
         (unitId) => {
             playKnobTick();
             const frameEl = frameRefs.current[unitId];
-            if (frameEl) {
-                const rect = frameEl.getBoundingClientRect();
-                navigate(`/sound-lab/customize/${unitId}`, {
-                    state: {
-                        fromRect: {
-                            left: rect.left,
-                            top: rect.top,
-                            width: rect.width,
-                            height: rect.height,
-                        },
-                    },
-                });
-                return;
-            }
-            navigate(`/sound-lab/customize/${unitId}`);
+            const rect = frameEl ? frameEl.getBoundingClientRect() : null;
+            const navState = rect
+                ? {
+                      fromRect: {
+                          left: rect.left,
+                          top: rect.top,
+                          width: rect.width,
+                          height: rect.height,
+                      },
+                  }
+                : undefined;
+
+            // Navigate immediately with exact fromRect so the image begins gliding on frame 0 with zero pause
+            navigate(`/sound-lab/customize/${unitId}`, {
+                state: navState,
+            });
         },
         [navigate]
     );
@@ -111,7 +198,9 @@ export default function SoundLabPage() {
     };
 
     return (
-        <main className="soundlab-page">
+        <main
+            className={`soundlab-page${isReturning ? " is-returning" : ""}`}
+        >
             <div className="soundlab-ambient" aria-hidden="true">
                 <div className="soundlab-orb soundlab-orb--mint" />
                 <div className="soundlab-orb soundlab-orb--coral" />
