@@ -1,410 +1,272 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { HERO_IMAGES } from "../data/products";
 import { playKnobTick } from "../utils/audioSynth";
+import SpeedLever from "../components/shared/SpeedLever/SpeedLever";
 import "./SplitScreenComparison.css";
 
-const PRESETS = [
-    { label: "Minimal", value: 85 },
-    { label: "Blend", value: 50 },
-    { label: "Funky", value: 15 },
-];
-
-/**
- * Compute pointer angle around the center of `rect` in degrees:
- * 0deg = 12 o'clock, +90deg = 3 o'clock, -90deg = 9 o'clock, +/-180deg = 6 o'clock.
- * Clamps smoothly inside [-maxSweep, +maxSweep] without 360-degree wrap jumps.
- */
-function getPointerAngle(clientX, clientY, rect, maxSweep, prevAngle = null) {
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    const dx = clientX - cx;
-    const dy = clientY - cy;
-
-    if (prevAngle !== null && Math.hypot(dx, dy) < 4) {
-        return prevAngle;
-    }
-
-    let deg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
-    if (deg > 180) deg -= 360;
-    if (deg <= -180) deg += 360;
-
-    if (Math.abs(deg) > maxSweep) {
-        if (prevAngle !== null) {
-            return prevAngle >= 0 ? maxSweep : -maxSweep;
-        }
-        return deg > 0 ? maxSweep : -maxSweep;
-    }
-
-    if (prevAngle !== null) {
-        if (prevAngle >= maxSweep - 25 && deg < -maxSweep + 45) {
-            return maxSweep;
-        }
-        if (prevAngle <= -maxSweep + 25 && deg > maxSweep - 45) {
-            return -maxSweep;
-        }
-    }
-
-    return deg;
-}
+const MODE_META = {
+    minimal: {
+        title: "CH-01 AIRY PLANAR",
+        sub: "Sunlit Cream · Open-Air Studio",
+        image: HERO_IMAGES.minimal,
+        alt: "EarCandy3D Minimal Edition Headphones on Turntable",
+    },
+    funky: {
+        title: "CH-02 FUNKY BOOST",
+        sub: "Coral Pop · Sub-Bass Bloom",
+        image: HERO_IMAGES.funky,
+        alt: "EarCandy3D Funky Edition Headphones on Turntable",
+    },
+};
 
 export default function SplitScreenComparison() {
-    const [splitPct, setSplitPct] = useState(50);
-    const [isKnobDragging, setIsKnobDragging] = useState(false);
-    const knobDragRef = useRef(null);
-    const suppressKnobClickRef = useRef(false);
+    const [mode, setMode] = useState("minimal");
+    const [rpm, setRpm] = useState(33.3);
+    const platterRef = useRef(null);
+    const rpmRef = useRef(rpm);
+    const angleRef = useRef(0);
 
-    const updateSplit = (raw) => {
-        const clamped = Math.min(90, Math.max(10, Number(raw)));
-        setSplitPct(clamped);
-    };
+    useEffect(() => {
+        rpmRef.current = rpm;
+    }, [rpm]);
 
-    const handlePresetClick = (value) => {
-        playKnobTick();
-        updateSplit(value);
-    };
+    // Smooth rAF platter rotation so dragging the Speed Lever accelerates/decelerates with zero angle jump
+    useEffect(() => {
+        const prefersReduced = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+        if (prefersReduced) return;
 
-    const handleCycleKnob = () => {
-        playKnobTick();
-        if (splitPct >= 68) updateSplit(50);
-        else if (splitPct <= 32) updateSplit(85);
-        else updateSplit(15);
-    };
+        let rafId = 0;
+        let lastTime = performance.now();
 
-    const knobDeg = ((50 - splitPct) / 40) * 110;
-
-    const handleKnobPointerDown = (e) => {
-        e.currentTarget.setPointerCapture(e.pointerId);
-        knobDragRef.current = {
-            startX: e.clientX,
-            startY: e.clientY,
-            dragged: false,
-            lastAngle: knobDeg,
-            lastTickBucket: Math.round(splitPct / 10),
-        };
-    };
-
-    const handleKnobPointerMove = (e) => {
-        const drag = knobDragRef.current;
-        if (!drag) return;
-
-        if (!drag.dragged) {
-            if (Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) <= 5) {
-                return;
+        const tick = (now) => {
+            const dt = Math.min((now - lastTime) / 1000, 0.1);
+            lastTime = now;
+            // Gentle visual scaling: 33.3 RPM -> ~20 deg/sec, 78 RPM -> ~47 deg/sec
+            const degPerSec = rpmRef.current * 0.6;
+            angleRef.current = (angleRef.current + dt * degPerSec) % 360;
+            if (platterRef.current) {
+                platterRef.current.style.transform = `rotate(${angleRef.current.toFixed(2)}deg)`;
             }
-            drag.dragged = true;
-            setIsKnobDragging(true);
-        }
+            rafId = requestAnimationFrame(tick);
+        };
 
-        const rect = e.currentTarget.getBoundingClientRect();
-        const nextAngle = getPointerAngle(
-            e.clientX,
-            e.clientY,
-            rect,
-            110,
-            drag.lastAngle
-        );
-        drag.lastAngle = nextAngle;
+        rafId = requestAnimationFrame(tick);
+        return () => cancelAnimationFrame(rafId);
+    }, []);
 
-        const nextPct = Math.round(50 - (nextAngle / 110) * 40);
-        const clampedPct = Math.min(90, Math.max(10, nextPct));
-        const tickBucket = Math.round(clampedPct / 10);
-        if (tickBucket !== drag.lastTickBucket) {
-            drag.lastTickBucket = tickBucket;
-            playKnobTick();
-        }
-        setSplitPct(clampedPct);
+    const handleModeSelect = (nextMode) => {
+        if (nextMode === mode) return;
+        playKnobTick();
+        setMode(nextMode);
     };
 
-    const handleKnobPointerEnd = () => {
-        const drag = knobDragRef.current;
-        if (!drag) return;
-        if (drag.dragged) {
-            suppressKnobClickRef.current = true;
-        }
-        knobDragRef.current = null;
-        setIsKnobDragging(false);
-    };
-
-    const handleKnobClick = () => {
-        if (suppressKnobClickRef.current) {
-            suppressKnobClickRef.current = false;
-            return;
-        }
-        handleCycleKnob();
-    };
-    const modeLabel =
-        splitPct >= 68
-            ? "MINIMAL PURE"
-            : splitPct <= 32
-              ? "FUNKY BOOST"
-              : "50/50 BLEND";
+    const active = MODE_META[mode];
 
     return (
         <section
-            className="hero-section"
-            aria-label="Minimal vs Funky Acoustic Deck"
+            className="turntable-hero"
+            aria-label="EarCandy Turntable Platter Stage"
         >
-            <div className="hero-inner">
-                <div className="hero-heading-row">
-                    <h1 className="hero-display-title">
+            <div className="turntable-hero-inner">
+                {/* LEFT: Clean Sunlit Editorial Copy & Dot-Free Minimal/Funky Toggle */}
+                <div className="turntable-copy-col">
+                    <h1 className="turntable-headline">
                         SOUND THAT SMILES BACK.
                     </h1>
-                    <span className="hero-deck-code">
-                        DUAL-CHANNEL ACOUSTIC DECK // EC-01
-                    </span>
-                </div>
 
-                {/* Sculptural Sunlit Editorial Chassis Bezel */}
-                <div className="hero-chassis">
-                    {/* Recessed Split-Screen Comparison Stage */}
-                    <div className="hero-split-stage">
-                        {/* RIGHT / FUNKY LAYER */}
-                        <div className="hero-layer hero-layer--funky">
-                            <div className="hero-layer-copy">
-                                <span className="channel-tag channel-tag--funky">
-                                    CH-02 // FUNKY
-                                </span>
-                                <h2>PUNCHY. COLORFUL. ALIVE.</h2>
-                                <p>
-                                    Warm sub-bass bloom, braided coral patch
-                                    cables, and joyful studio energy built to
-                                    move you.
-                                </p>
-                            </div>
-                            <div className="hero-layer-art">
-                                <img
-                                    src={HERO_IMAGES.funky}
-                                    alt="EarCandy3D Funky Edition Headphones"
-                                />
-                            </div>
-                        </div>
+                    <p className="turntable-pitch">
+                        Switch between sunlit planar clarity and studio-warm
+                        bass bloom, or drag the speed lever to dial in your
+                        groove.
+                    </p>
 
-                        {/* LEFT / MINIMAL LAYER (clipped by split %) */}
-                        <div
-                            className="hero-layer hero-layer--minimal"
-                            style={{
-                                clipPath: `inset(0 ${100 - splitPct}% 0 0)`,
-                            }}
+                    {/* Clean Dot-Free Minimal / Funky Toggle */}
+                    <div
+                        className="turntable-mode-toggle"
+                        role="group"
+                        aria-label="Audio vibe mode"
+                    >
+                        <button
+                            type="button"
+                            aria-pressed={mode === "minimal"}
+                            className={`mode-switch-btn${mode === "minimal" ? " is-active" : ""}`}
+                            onClick={() => handleModeSelect("minimal")}
                         >
-                            <div className="hero-layer-copy">
-                                <span className="channel-tag channel-tag--minimal">
-                                    CH-01 // MINIMAL
-                                </span>
-                                <h2>CRISP. AIRY. HONEST.</h2>
-                                <p>
-                                    Reference-grade planar clarity with sunlit
-                                    cream chassis and effortless all-day
-                                    comfort.
-                                </p>
-                            </div>
-                            <div className="hero-layer-art">
-                                <img
-                                    src={HERO_IMAGES.minimal}
-                                    alt="EarCandy3D Minimal Edition Headphones"
-                                />
-                            </div>
-                        </div>
-
-                        {/* Optical Split Hairline */}
-                        <div
-                            className="hero-split-line"
-                            style={{ left: `${splitPct}%` }}
-                            aria-hidden="true"
-                        >
-                            <span className="hero-split-pill">SPLIT</span>
-                        </div>
-
-                        {/* Direct Stage Drag Input */}
-                        <input
-                            type="range"
-                            min={10}
-                            max={90}
-                            value={splitPct}
-                            onChange={(e) => updateSplit(e.target.value)}
-                            aria-label="Compare Minimal and Funky headphones"
-                            className="hero-stage-range"
-                        />
-                    </div>
-
-                    {/* Flush Integrated Crossfader Rail */}
-                    <div className="hero-crossfader-rail">
-                        <span className="rail-label rail-label--minimal">
                             MINIMAL
-                        </span>
-                        <div className="rail-track-wrap">
-                            <div className="rail-ticks" aria-hidden="true">
-                                <span className="tick tick--major" />
-                                <span className="tick" />
-                                <span className="tick" />
-                                <span className="tick tick--center" />
-                                <span className="tick" />
-                                <span className="tick" />
-                                <span className="tick tick--major" />
-                            </div>
-                            <div className="rail-groove" />
-                            <div
-                                className="rail-cap"
-                                style={{ left: `${splitPct}%` }}
-                                aria-hidden="true"
-                            >
-                                <span className="rail-cap-notch" />
-                            </div>
-                            <input
-                                type="range"
-                                min={10}
-                                max={90}
-                                value={splitPct}
-                                onChange={(e) => updateSplit(e.target.value)}
-                                aria-label="Analog crossfader rail"
-                                className="rail-range-input"
-                            />
-                        </div>
-                        <span className="rail-label rail-label--funky">
+                        </button>
+                        <button
+                            type="button"
+                            aria-pressed={mode === "funky"}
+                            className={`mode-switch-btn${mode === "funky" ? " is-active" : ""}`}
+                            onClick={() => handleModeSelect("funky")}
+                        >
                             FUNKY
-                        </span>
+                        </button>
                     </div>
 
-                    {/* Flush Embedded Control Deck: Recessed Rotary Knob + Hex-Nut Patch Cable + CTA */}
-                    <div className="hero-control-deck">
-                        <div className="deck-left">
-                            <div className="vibe-knob-module">
-                                <div className="vibe-knob-ring">
-                                    <svg
-                                        viewBox="0 0 64 64"
-                                        className="vibe-knob-ticks"
-                                        aria-hidden="true"
-                                    >
-                                        <circle
-                                            cx="32"
-                                            cy="32"
-                                            r="29"
-                                            fill="none"
-                                            stroke="#E3BEB6"
-                                            strokeWidth="1.2"
-                                            strokeDasharray="2 4.5"
-                                        />
-                                        <line
-                                            x1="11"
-                                            y1="53"
-                                            x2="15"
-                                            y2="49"
-                                            stroke="#1D1B17"
-                                            strokeWidth="1.6"
-                                            strokeLinecap="round"
-                                        />
-                                        <line
-                                            x1="32"
-                                            y1="2"
-                                            x2="32"
-                                            y2="7"
-                                            stroke="#B52603"
-                                            strokeWidth="2"
-                                            strokeLinecap="round"
-                                        />
-                                        <line
-                                            x1="53"
-                                            y1="53"
-                                            x2="49"
-                                            y2="49"
-                                            stroke="#1D1B17"
-                                            strokeWidth="1.6"
-                                            strokeLinecap="round"
-                                        />
-                                    </svg>
-                                    <button
-                                        type="button"
-                                        className={`vibe-knob-well${isKnobDragging ? " is-dragging" : ""}`}
-                                        onPointerDown={handleKnobPointerDown}
-                                        onPointerMove={handleKnobPointerMove}
-                                        onPointerUp={handleKnobPointerEnd}
-                                        onPointerCancel={handleKnobPointerEnd}
-                                        onClick={handleKnobClick}
-                                        aria-label="Turn or click to adjust audio vibe mode"
-                                    >
-                                        <span
-                                            className="vibe-knob-cap"
-                                            style={{
-                                                transform: `rotate(${knobDeg}deg)`,
-                                            }}
-                                        >
-                                            <span className="vibe-knob-pointer" />
-                                        </span>
-                                    </button>
-                                </div>
-                                <div className="vibe-knob-readout">
-                                    <span className="vibe-knob-eyebrow">
-                                        VIBE SELECTOR
-                                    </span>
-                                    <span className="vibe-knob-mode">
-                                        {modeLabel}
-                                    </span>
-                                </div>
-                            </div>
-
-                            <div className="vibe-presets">
-                                {PRESETS.map((preset) => {
-                                    const isActive =
-                                        (preset.value === 85 &&
-                                            splitPct >= 68) ||
-                                        (preset.value === 15 &&
-                                            splitPct <= 32) ||
-                                        (preset.value === 50 &&
-                                            splitPct > 32 &&
-                                            splitPct < 68);
-                                    return (
-                                        <button
-                                            key={preset.label}
-                                            type="button"
-                                            className={`vibe-preset-btn${isActive ? " is-active" : ""}`}
-                                            onClick={() =>
-                                                handlePresetClick(preset.value)
-                                            }
-                                        >
-                                            {preset.label}
-                                        </button>
-                                    );
-                                })}
-                            </div>
-                        </div>
-
-                        {/* Flush Hex-Nut Sockets + Braided Coral AUX Cord */}
-                        <div className="deck-patch-bridge" aria-hidden="true">
-                            <span className="hex-socket deck-jack">
-                                <span className="deck-jack-hole deck-jack-hole--gold" />
-                            </span>
-                            <svg
-                                viewBox="0 0 420 48"
-                                preserveAspectRatio="none"
-                                className="deck-cord-svg"
-                            >
-                                <path
-                                    d="M 6 24 C 85 8, 155 42, 210 24 C 265 6, 335 40, 414 24"
-                                    fill="none"
-                                    stroke="#1D1B17"
-                                    strokeWidth="8"
-                                    strokeLinecap="round"
-                                />
-                                <path
-                                    d="M 6 24 C 85 8, 155 42, 210 24 C 265 6, 335 40, 414 24"
-                                    fill="none"
-                                    stroke="#FF5A36"
-                                    strokeWidth="4"
-                                    strokeDasharray="10 8"
-                                    strokeLinecap="round"
-                                />
-                            </svg>
-                            <span className="hex-socket deck-jack">
-                                <span className="deck-jack-hole deck-jack-hole--mint" />
-                            </span>
-                        </div>
-
-                        <Link to="/shop" className="hero-primary-cta">
+                    <div className="turntable-cta-row">
+                        <Link to="/shop" className="turntable-primary-cta">
                             <span>Shop All Gear</span>
                             <i className="material-icons" aria-hidden="true">
                                 arrow_forward
                             </i>
                         </Link>
+                        <div className="turntable-track-meta">
+                            <span className="track-meta-title">
+                                {active.title}
+                            </span>
+                            <span className="track-meta-sub">{active.sub}</span>
+                        </div>
+                    </div>
+                </div>
+
+                {/* RIGHT: Naturally Recessed Sunlit Turntable Deck */}
+                <div className="turntable-deck-col">
+                    <div className="turntable-plinth">
+                        <div className="turntable-deck-plate">
+                            {/* Corner Hardware Screws */}
+                            <span
+                                className="deck-screw deck-screw--tl"
+                                aria-hidden="true"
+                            />
+                            <span
+                                className="deck-screw deck-screw--tr"
+                                aria-hidden="true"
+                            />
+                            <span
+                                className="deck-screw deck-screw--bl"
+                                aria-hidden="true"
+                            />
+                            <span
+                                className="deck-screw deck-screw--br"
+                                aria-hidden="true"
+                            />
+
+                            {/* Recessed Circular Platter Well */}
+                            <div className="platter-well">
+                                <div className="platter-strobe-rim">
+                                    <div
+                                        ref={platterRef}
+                                        className={`platter-disc platter-disc--${mode}`}
+                                    >
+                                        <div className="platter-inner-ring">
+                                            <div className="platter-picture-label">
+                                                <img
+                                                    src={active.image}
+                                                    alt={active.alt}
+                                                />
+                                            </div>
+                                        </div>
+                                        <div
+                                            className="platter-spindle"
+                                            aria-hidden="true"
+                                        >
+                                            <span />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Right Control Column: Visual Metallic Tonearm + Draggable Speed Lever */}
+                            <div className="turntable-controls-col">
+                                <div
+                                    className="tonearm-stage"
+                                    aria-hidden="true"
+                                >
+                                    <div className="tonearm-gimbal">
+                                        <div className="tonearm-gimbal-well">
+                                            <span />
+                                        </div>
+                                    </div>
+                                    <svg
+                                        viewBox="0 0 112 248"
+                                        className={`tonearm-svg tonearm-svg--${mode}`}
+                                    >
+                                        <rect
+                                            x="38"
+                                            y="6"
+                                            width="20"
+                                            height="24"
+                                            rx="4"
+                                            fill="#DFD9D2"
+                                            stroke="#1D1B17"
+                                            strokeWidth="2.5"
+                                        />
+                                        <line
+                                            x1="41"
+                                            y1="12"
+                                            x2="55"
+                                            y2="12"
+                                            stroke="#1D1B17"
+                                            strokeWidth="1.5"
+                                        />
+                                        <line
+                                            x1="41"
+                                            y1="18"
+                                            x2="55"
+                                            y2="18"
+                                            stroke="#1D1B17"
+                                            strokeWidth="1.5"
+                                        />
+                                        <path
+                                            d="M 48 44 L 48 148 Q 48 182 28 206 L 16 226"
+                                            fill="none"
+                                            stroke="#1D1B17"
+                                            strokeWidth="8"
+                                            strokeLinecap="round"
+                                        />
+                                        <path
+                                            d="M 48 44 L 48 148 Q 48 182 28 206 L 16 226"
+                                            fill="none"
+                                            stroke="#FFFFFF"
+                                            strokeWidth="3"
+                                            strokeLinecap="round"
+                                        />
+                                        <circle
+                                            cx="48"
+                                            cy="44"
+                                            r="8"
+                                            fill="#FEF8F1"
+                                            stroke="#1D1B17"
+                                            strokeWidth="2.5"
+                                        />
+                                        <g transform="translate(5, 218) rotate(26)">
+                                            <path
+                                                d="M 16 6 L 26 2"
+                                                stroke="#1D1B17"
+                                                strokeWidth="2.5"
+                                                strokeLinecap="round"
+                                            />
+                                            <rect
+                                                x="0"
+                                                y="0"
+                                                width="16"
+                                                height="26"
+                                                rx="3"
+                                                fill={
+                                                    mode === "minimal"
+                                                        ? "#00A576"
+                                                        : "#FF5A36"
+                                                }
+                                                stroke="#1D1B17"
+                                                strokeWidth="2.5"
+                                            />
+                                            <circle
+                                                cx="8"
+                                                cy="20"
+                                                r="2.5"
+                                                fill="#1D1B17"
+                                            />
+                                        </g>
+                                    </svg>
+                                </div>
+
+                                <SpeedLever rpm={rpm} onChange={setRpm} />
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
