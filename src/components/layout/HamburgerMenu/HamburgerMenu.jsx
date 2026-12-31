@@ -1,36 +1,11 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-    isSoundMuted,
-    playKnobTick,
-    playPentatonicNote,
-    setSoundMuted,
-    subscribeSoundMuted,
-} from "../../../utils/audioSynth";
+import { NAV_ITEMS, SHOP_CATEGORIES } from "../../../data/navigation";
+import { useSoundMuted } from "../../../hooks/useSoundMuted";
+import { playKnobTick, playPentatonicNote } from "../../../utils/audioSynth";
 import "./HamburgerMenu.css";
 
-const DRAWER_DESTINATIONS = [
-    { label: "Shop", to: "/shop", note: "C5" },
-    { label: "Collections", to: "/collections", note: "D5" },
-    { label: "Sound Lab", to: "/sound-lab", note: "E5" },
-    { label: "Compare", to: "/compare", note: "G5" },
-    { label: "Our Craft", to: "/our-craft", note: "A5" },
-];
-
-const QUICK_CATEGORIES = [
-    { label: "Headphones", to: "/shop?category=headphones" },
-    { label: "Speakers", to: "/shop?category=speakers" },
-    { label: "Soundbars", to: "/shop?category=soundbars" },
-    { label: "Luxury Audio", to: "/shop?category=luxury" },
-    { label: "Accessories", to: "/shop?category=accessories" },
-];
-
 export default function HamburgerMenu({ onClose }) {
-    const [soundMuted, setLocalSoundMuted] = useState(() => isSoundMuted());
-
-    useEffect(() => {
-        return subscribeSoundMuted(setLocalSoundMuted);
-    }, []);
+    const [soundMuted, handleToggleSound] = useSoundMuted();
 
     const handleDestinationClick = (idx) => {
         playPentatonicNote(idx, false);
@@ -40,14 +15,6 @@ export default function HamburgerMenu({ onClose }) {
     const handleChipClick = () => {
         playKnobTick();
         onClose?.();
-    };
-
-    const handleToggleSound = () => {
-        const nextMuted = !soundMuted;
-        setSoundMuted(nextMuted);
-        if (!nextMuted) {
-            playKnobTick();
-        }
     };
 
     return (
@@ -72,7 +39,7 @@ export default function HamburgerMenu({ onClose }) {
 
                 {/* Staggered Synth-Key Destinations */}
                 <ul className="drawer-synth-keys">
-                    {DRAWER_DESTINATIONS.map((item, idx) => (
+                    {NAV_ITEMS.map((item, idx) => (
                         <li
                             key={item.label}
                             className="drawer-synth-key-item"
@@ -100,7 +67,7 @@ export default function HamburgerMenu({ onClose }) {
                         PATCH BAY // QUICK CATEGORIES
                     </span>
                     <div className="drawer-category-chips">
-                        {QUICK_CATEGORIES.map((cat) => (
+                        {SHOP_CATEGORIES.map((cat) => (
                             <Link
                                 key={cat.label}
                                 to={cat.to}

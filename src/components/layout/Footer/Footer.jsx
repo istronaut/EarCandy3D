@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { SHOP_CATEGORIES } from "../../../data/navigation";
 import "./Footer.css";
 
 export default function Footer() {
@@ -13,11 +14,11 @@ export default function Footer() {
                 </div>
 
                 <nav className="footer-links" aria-label="Footer">
-                    <Link to="/shop?category=headphones">Headphones</Link>
-                    <Link to="/shop?category=speakers">Speakers</Link>
-                    <Link to="/shop?category=soundbars">Soundbars</Link>
-                    <Link to="/shop?category=luxury">Luxury Audio</Link>
-                    <Link to="/shop?category=accessories">Accessories</Link>
+                    {SHOP_CATEGORIES.map((cat) => (
+                        <Link key={cat.label} to={cat.to}>
+                            {cat.label}
+                        </Link>
+                    ))}
                 </nav>
 
                 <span className="footer-copy">© 2026 EARCANDY.CO</span>

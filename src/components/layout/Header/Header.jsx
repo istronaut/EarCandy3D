@@ -2,30 +2,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import HamburgerMenu from "../HamburgerMenu/HamburgerMenu";
 import { useCart } from "../../../context/CartContext";
-import {
-    isSoundMuted,
-    playKnobTick,
-    playPentatonicNote,
-    setSoundMuted,
-    subscribeSoundMuted,
-} from "../../../utils/audioSynth";
+import { NAV_ITEMS, SHOP_CATEGORIES } from "../../../data/navigation";
+import { useSoundMuted } from "../../../hooks/useSoundMuted";
+import { playKnobTick, playPentatonicNote } from "../../../utils/audioSynth";
 import "./Header.css";
-
-const NAV_ITEMS = [
-    { label: "Shop", to: "/shop", note: "C5", hasDropdown: true },
-    { label: "Collections", to: "/collections", note: "D5" },
-    { label: "Sound Lab", to: "/sound-lab", note: "E5" },
-    { label: "Compare", to: "/compare", note: "G5" },
-    { label: "Our Craft", to: "/our-craft", note: "A5" },
-];
-
-const SHOP_CATEGORIES = [
-    { label: "Headphones", to: "/shop?category=headphones", icon: "headphones", ch: "01" },
-    { label: "Speakers", to: "/shop?category=speakers", icon: "speaker", ch: "02" },
-    { label: "Soundbars", to: "/shop?category=soundbars", icon: "surround_sound", ch: "03" },
-    { label: "Luxury Audio", to: "/shop?category=luxury", icon: "equalizer", ch: "04" },
-    { label: "Accessories", to: "/shop?category=accessories", icon: "cable", ch: "05" },
-];
 
 function getDefaultActiveIndex(pathname) {
     if (pathname.startsWith("/shop")) return 0;
@@ -43,7 +23,7 @@ export default function Header() {
 
     const [menuOpen, setMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
-    const [soundMuted, setLocalSoundMuted] = useState(() => isSoundMuted());
+    const [soundMuted, handleToggleSound] = useSoundMuted();
 
     // Active / hovered nav tracking for the sliding coral tuner needle
     const [activeIdx, setActiveIdx] = useState(() =>
@@ -69,11 +49,6 @@ export default function Header() {
     // Refs for measuring nav items on the tuner rail
     const navListRef = useRef(null);
     const navItemRefs = useRef([]);
-
-    // Sync global mute state
-    useEffect(() => {
-        return subscribeSoundMuted(setLocalSoundMuted);
-    }, []);
 
     // Sync active nav item when route changes externally
     useEffect(() => {
@@ -201,14 +176,6 @@ export default function Header() {
         shopCloseTimerRef.current = window.setTimeout(() => {
             setShopDropdownOpen(false);
         }, 160);
-    };
-
-    const handleToggleSound = () => {
-        const nextMuted = !soundMuted;
-        setSoundMuted(nextMuted);
-        if (!nextMuted) {
-            playKnobTick();
-        }
     };
 
     const handleSearchToggle = () => {
